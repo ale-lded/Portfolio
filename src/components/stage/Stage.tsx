@@ -87,6 +87,18 @@ export function Stage() {
     let trimTimer = 0
     const anchor = stage.querySelector<HTMLElement>('.stage__anchor')!
 
+    /**
+     * A second latch, on wide screens, for the slides: once the window has reached the last
+     * example site, scrolling back up never slides it back through the others. It stays on
+     * the page it shows, the slides' scroll is trimmed away like the build's, and the cards
+     * become plain tabs: a click moves the window to its page, the page itself stays put.
+     * Re-armed with the other latch, back at the very top.
+     */
+    const slidesDone = T.slides[T.slides.length - 1][1]
+    let railLatched = false
+    /** While railLatched: the page in the window */
+    let pinned = PAGE_COUNT - 1
+
     // The stage's last screen (Stage.css) is not part of the sequence: the window holds
     // still there while the "Chi sono" print slides over it. Measured against the pinned
     // scene (100vh), not window.innerHeight, which a phone's toolbar changes as it moves
@@ -98,6 +110,8 @@ export function Stage() {
     const scale = () => (swipe.matches ? BUILD : 1)
     /** Where the build is complete, and the hero's stretch at the top, as raw scroll (0 → 1) */
     const builtAt = () => T.pickerIn[1] / scale()
+    /** Where the latched part ends: the build, or the build and the slides */
+    const latchedTo = () => (railLatched ? slidesDone : T.pickerIn[1])
     const heroStretch = () => (sticky.offsetHeight * 0.3) / Math.max(1, fullLength())
     const progress = () => {
       const total = fullLength()
@@ -226,15 +240,20 @@ export function Stage() {
       work.style.pointerEvents = p >= T.pickerIn[1] ? '' : 'none'
 
       // Then the rail slides along the pages, a pause on each: the scroll alone decides
-      // which page is in the window, and the cards follow it
-      const at = railAt(p)
-      rail.style.transform = at > 0 ? `translateX(${((-at * 100) / PAGE_COUNT).toFixed(3)}%)` : ''
-      const page = Math.min(PAGE_COUNT - 1, Math.round(at))
-      // On the way to a clicked card the pages passed on the way don't light their cards
-      if (picked && (page === picked.page || performance.now() - picked.at > 2500)) picked = null
-      if (!picked && page !== shownPage) {
-        shownPage = page
-        workRef.current?.setIndex(page)
+      // which page is in the window, and the cards follow it. Once the slides are latched,
+      // the window keeps its page whatever the scroll does (pin() moves it)
+      if (railLatched) {
+        rail.style.transform = `translateX(${((-pinned * 100) / PAGE_COUNT).toFixed(3)}%)`
+      } else {
+        const at = railAt(p)
+        rail.style.transform = at > 0 ? `translateX(${((-at * 100) / PAGE_COUNT).toFixed(3)}%)` : ''
+        const page = Math.min(PAGE_COUNT - 1, Math.round(at))
+        // On the way to a clicked card the pages passed on the way don't light their cards
+        if (picked && (page === picked.page || performance.now() - picked.at > 2500)) picked = null
+        if (!picked && page !== shownPage) {
+          shownPage = page
+          workRef.current?.setIndex(page)
+        }
       }
 
       // On phones the window takes the whole screen once built: the phase line steps aside
@@ -251,7 +270,7 @@ export function Stage() {
      * build in reverse: the window fades out, then the title and its copy fade in)
      */
     const show = (p: number) => {
-      const done = T.pickerIn[1]
+      const done = latchedTo()
       if (!latched || p >= done) {
         apply(p)
         return
@@ -275,27 +294,45 @@ export function Stage() {
       sticky.style.setProperty('--light', lerp(lightAt(done), 1, 1 - page).toFixed(3))
     }
 
-    /** Drops the build's scroll, keeping the view exactly where it is */
+    /** Drops the latched scroll (the build's, then the slides' too), keeping the view exactly where it is */
     const trim = () => {
-      if (!latched || trimmed) return
+      if (!latched) return
       const total = fullLength()
-      const at = -stage.getBoundingClientRect().top / total
-      const cut = Math.round((builtAt() - heroStretch()) * total)
-      // Only once the visitor is past the build, so nothing on screen moves
-      if (cut <= 0 || at < builtAt()) return
+      const end = latchedTo() / scale()
+      const cut = Math.round((end - heroStretch()) * total)
+      // Only once the visitor is past it, so nothing on screen moves
+      if (cut <= trimmed || progress() / scale() < end) return
+      const delta = cut - trimmed
       trimmed = cut
       stage.style.setProperty('--trim', `${cut}px`)
-      anchor.style.top = `calc(116vh - ${cut}px)`
-      window.scrollBy({ top: -cut, behavior: 'instant' })
+      // #work still lands just past the hero's stretch, on the finished window
+      anchor.style.top = `calc(116vh - ${Math.round((builtAt() - heroStretch()) * total)}px)`
+      window.scrollBy({ top: -delta, behavior: 'instant' })
+    }
+
+    /** While the slides are latched: the window moves to a page, sliding there on its own */
+    const pin = (page: number) => {
+      pinned = page
+      shownPage = page
+      rail.style.transition = 'transform 0.7s cubic-bezier(0.65, 0, 0.35, 1)'
+      show(current)
     }
 
     const updateLatch = () => {
       if (!latched && current >= T.pickerIn[1]) latched = true
-      else if (latched && stage.getBoundingClientRect().top >= -1) {
+      // The slides latch on wide screens only: on phones the pages are swiped by hand
+      if (latched && !railLatched && !swipe.matches && current >= slidesDone) {
+        railLatched = true
+        pinned = PAGE_COUNT - 1
+        picked = null
+      }
+      if (latched && stage.getBoundingClientRect().top >= -1) {
         // Back at the very top: re-arm, with the build's scroll back in place below the view.
         // The view already shows the hero: jump straight there, rather than letting the
         // smoothing catch up through the build backwards
         latched = false
+        railLatched = false
+        rail.style.transition = ''
         if (trimmed) {
           trimmed = 0
           stage.style.removeProperty('--trim')
@@ -307,7 +344,7 @@ export function Stage() {
       // Trimming changes the page's height: only once the scroll has come to rest, so a
       // smooth scroll (a nav link) is never cut short
       window.clearTimeout(trimTimer)
-      if (latched && !trimmed) trimTimer = window.setTimeout(trim, 200)
+      if (latched) trimTimer = window.setTimeout(trim, 200)
     }
 
     // Smoothly chase the real scroll position; reversible because apply() only depends on p
@@ -370,6 +407,10 @@ export function Stage() {
     // A card is a shortcut: it scrolls to where the rail shows its page
     const onPick = (e: Event) => {
       const page = (e as CustomEvent<number>).detail
+      if (railLatched) {
+        pin(page)
+        return
+      }
       picked = { page, at: performance.now() }
       shownPage = page
       // Where the page shows, in the stage as it is now (trimmed or not)

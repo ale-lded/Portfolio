@@ -9,8 +9,10 @@ const pages = {
   en: { html: 'en/index.html', path: '/en/' },
   it: { html: 'it/index.html', path: '/it/' },
 }
-/** For a language the site doesn't speak, search engines offer the English page */
-const fallback = pages.en.path
+/** For a language the site doesn't speak, search engines offer the home: the French page */
+const fallback = pages.fr.path
+/** The mentions légales: French only, so no translations to announce */
+const legalPath = '/mentions-legales/'
 
 /**
  * Tells search engines the three pages are one site in three languages: a canonical link
@@ -67,9 +69,9 @@ function hiddenPreview(): Plugin {
 
 /**
  * robots.txt, and for the real site a sitemap.xml: the three language pages, each with its
- * translations, dated with the build. It needs the site's address (SITE_URL), and a hidden
- * preview gets none, so it never points crawlers at pages that ask not to be indexed.
- * The mentions légales stay out of it: required by law, of no use to a search.
+ * translations, and the mentions légales, all dated with the build. It needs the site's
+ * address (SITE_URL), and a hidden preview gets none, so it never points crawlers at pages
+ * that ask not to be indexed. The 404 page is not a page to list.
  */
 function crawlerFiles(): Plugin {
   const site = process.env.SITE_URL?.replace(/\/$/, '')
@@ -87,9 +89,12 @@ function crawlerFiles(): Plugin {
       ]
         .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}" />`)
         .join('\n')
-      const urls = Object.values(pages)
-        .map((p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`)
-        .join('\n')
+      const urls = [
+        ...Object.values(pages).map(
+          (p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`,
+        ),
+        `  <url>\n    <loc>${site}${legalPath}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
+      ].join('\n')
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
@@ -112,6 +117,10 @@ export default defineConfig({
         ...Object.fromEntries(Object.entries(pages).map(([lang, p]) => [lang, resolve(__dirname, p.html)])),
         // French only: the version French law asks for, linked from every page's footer
         legal: resolve(__dirname, 'mentions-legales/index.html'),
+        // The page for an address that doesn't exist. Cloudflare Pages serves dist/404.html
+        // with a 404 status; without it, it answered every unknown address with the home
+        // page and a 200 (a "soft 404", which search engines count against the site)
+        notFound: resolve(__dirname, '404.html'),
       },
     },
   },

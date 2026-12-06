@@ -25,6 +25,7 @@ export function structuredData(site: string, description: string) {
         name: person.name,
         description,
         url: `${site}${path}`,
+        logo: `${site}/logo/logo-google-1200.png`,
         image: `${site}/photos/fuji.webp`,
         email: contact.email,
         telephone: BUSINESS.phone,

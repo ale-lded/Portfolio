@@ -1,9 +1,34 @@
 import { useEffect, useRef } from 'react'
 import { nav } from '../content'
+import { LANGS, pageLang } from '../lib/lang'
 import { LangDial } from './LangDial'
 import './Nav.css'
 
-/** Top bar: the language dial on the left, the section links on the right. */
+/** The home page in this page's language: where the logo leads */
+const home = LANGS.find((l) => l.code === pageLang)!.path
+
+/**
+ * The logo, in the bar's two colours: "sombre" on the dark bar, "clair" over the paper
+ * "Chi sono" sheet (.nav--light shows one or the other). Wide screens get the full logo,
+ * phones only the film-frame mark. Width and height are set, so nothing moves while it loads.
+ */
+function Logo({ tone }: { tone: 'sombre' | 'clair' }) {
+  return (
+    <picture className={`nav__logo nav__logo--${tone}`}>
+      <source media="(max-width: 619px)" srcSet={`/logo/logo-alessiomura-${tone}.svg`} width={36} height={36} />
+      <img
+        src={`/logo/logo-header-${tone}.svg`}
+        width={168}
+        height={48}
+        alt={nav.logoAlt}
+        // The light one is only fetched once the bar first turns light
+        loading={tone === 'clair' ? 'lazy' : undefined}
+      />
+    </picture>
+  )
+}
+
+/** Top bar: the logo on the left; the section links and the language dial on the right. */
 export function Nav() {
   const ref = useRef<HTMLElement>(null)
 
@@ -23,14 +48,20 @@ export function Nav() {
 
   return (
     <nav ref={ref} className="nav" aria-label={nav.label}>
-      <LangDial />
-      <ul className="nav__links">
-        {nav.links.map((item) => (
-          <li key={item.href}>
-            <a href={item.href}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
+      <a className="nav__brand" href={home}>
+        <Logo tone="sombre" />
+        <Logo tone="clair" />
+      </a>
+      <div className="nav__end">
+        <ul className="nav__links">
+          {nav.links.map((item) => (
+            <li key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+        <LangDial />
+      </div>
     </nav>
   )
 }

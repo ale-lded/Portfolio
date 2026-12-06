@@ -5,7 +5,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 26px var(--pad);
+  gap: 24px;
+  /* The 48px logo sets the bar's height: about what the dial alone gave it before */
+  padding: 16px var(--pad);
   transition: color 0.35s ease;
 }
 
@@ -41,6 +43,42 @@
    don't smear into the corners of the bar (same margin as .about in sections.css) */
 .nav--light::before {
   inset: 0 clamp(10px, 1.6vw, 28px);
+}
+
+.nav__brand {
+  display: block;
+  flex: none;
+  line-height: 0;
+  border-radius: 6px;
+}
+
+.nav__brand:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.nav__logo img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+/* The light logo only over the paper sheet, the dark one everywhere else */
+.nav__logo--clair,
+.nav--light .nav__logo--sombre {
+  display: none;
+}
+
+.nav--light .nav__logo--clair {
+  display: block;
+}
+
+/* The links, then the language dial, together on the right */
+.nav__end {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  min-width: 0;
 }
 
 .nav__links {
@@ -83,28 +121,69 @@
   .nav__links {
     gap: 20px;
   }
-}
 
-/* Four links on the smallest phones: tighter, and a slimmer dial, so the two keep clear */
-@media (max-width: 400px) {
-  .nav__links {
-    gap: 12px;
-    font-size: calc(13px * var(--s));
-  }
-
-  .nav .dial {
-    --r: 29px;
+  .nav__end {
+    gap: 24px;
   }
 }
 
-/* The narrowest phones, in the longer languages ("À propos", "Chi sono"): smaller still */
-@media (max-width: 360px) {
+/* Phones: only the film-frame mark (the <source> in Nav.tsx swaps the file) */
+@media (max-width: 619px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav__logo img {
+    height: 36px;
+  }
+
+  .nav__end {
+    gap: 16px;
+  }
+}
+
+/* Logo, four links and the dial on the smallest phones: tighter, and a slimmer dial,
+   so the three keep clear */
+@media (max-width: 440px) {
+  .nav,
+  .nav__end {
+    gap: 10px;
+  }
+
   .nav__links {
     gap: 10px;
     font-size: calc(12px * var(--s));
   }
 
   .nav .dial {
-    --r: 25px;
+    --r: 27px;
+  }
+}
+
+/* The narrowest phones, in the longer languages ("Qui suis-je", "Chi sono"): smaller still */
+@media (max-width: 360px) {
+  .nav,
+  .nav__end,
+  .nav__links {
+    gap: 8px;
+  }
+
+  .nav__logo img {
+    height: 30px;
+  }
+
+  .nav__links {
+    font-size: calc(11px * var(--s));
+  }
+
+  .nav .dial {
+    --r: 24px;
+  }
+}
+
+/* The very smallest (320px): the page's margin narrows a little for the bar */
+@media (max-width: 340px) {
+  .nav {
+    padding-inline: 16px;
   }
 }

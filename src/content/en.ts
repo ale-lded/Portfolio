@@ -16,6 +16,8 @@ export const person = {
 
 export const nav = {
   label: 'Main',
+  /** The logo at the top left, a link to this language's home */
+  logoAlt: 'Alessio Mura – web designer and photographer',
   links: [
     { label: 'About', href: '#about' },
     { label: 'Work', href: '#work' },

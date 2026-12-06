@@ -18,6 +18,7 @@ export const fr: Content = {
 
   nav: {
     label: 'Principal',
+    logoAlt: 'Alessio Mura – web designer et photographe',
     links: [
       { label: 'Qui suis-je', href: '#about' },
       { label: 'Projets', href: '#work' },

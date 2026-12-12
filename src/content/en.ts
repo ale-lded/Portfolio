@@ -173,13 +173,12 @@ export const work = {
 
 export const about = {
   label: '02 — About',
-  heading: 'I’ve run a business. Now I build websites for them.',
+  heading: 'I ran a restaurant for 6 years. I know what your days are like.',
   /** The ride in numbers: each value decodes out of binary when the strip comes into view */
   stats: [
-    { value: '15', label: 'months on the road' },
-    { value: '30', label: 'countries crossed' },
-    { value: '15,000', label: 'km by bike, France to Japan' },
-    { value: '1', label: 'restaurant, run and sold' },
+    { value: '12', label: 'years at the oven' },
+    { value: '6', label: 'years running my own restaurant' },
+    { value: '15,000', label: 'km by bike to Japan' },
   ],
   /**
    * The bio as three stops on a route that draws itself on scroll.
@@ -190,19 +189,19 @@ export const about = {
       label: 'Before',
       place: 'Italy → France',
       title: 'Behind the counter',
-      text: 'I’m Italian. I studied **computer science** back home, then at twenty I took a three-month job in a pizzeria in France. I never left. I went on to open my own restaurant, and running it taught me what every business owner knows: **even the smallest details matter**.',
+      text: 'I’m Italian, and Italy is where I learned the trade: **at the oven, then as a pizzaiolo**. At twenty-three I came to France for three months in a pizzeria. I stayed, and ended up **owning** my own restaurant for six years.',
     },
     {
       label: 'The road',
       place: 'France → Japan',
-      title: 'Fifteen months on two wheels',
-      text: 'My passion for programming had never gone away. So I sold the restaurant, and my partner and I took a long break: we wanted to work out how to rebuild our working life, and what we really wanted to do. We bought two bikes and set off. Somewhere along the road I decided to become a **web developer**, and since then I’ve been learning the best technologies, to keep pace with today’s market.',
+      title: 'A break on two wheels',
+      text: 'I sold the restaurant and spent **fifteen months cycling to Japan**. I wanted time to work out what came next, away from the kitchen. Somewhere on the road, I decided to turn what I love into my work.',
     },
     {
       label: 'Today',
-      place: 'Lyon',
-      title: 'Websites, made to measure',
-      text: 'Today I live **near Lyon** and build **websites made to measure**, with plenty of ideas and the patience of someone who’s been on the other side of the counter. I love the big picture and the small details. Your website deserves both.',
+      place: 'Lyon – Roanne',
+      title: 'Web, photos and pizza',
+      text: 'I build **websites**, **photograph your dishes** and **teach the wood-fired oven**, with the patience of someone who’s stood on your side of the counter.',
     },
   ],
   /** The film photo beside the bio: opens larger on click */

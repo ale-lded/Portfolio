@@ -151,31 +151,30 @@ export const fr: Content = {
 
   about: {
     label: '02 — Qui suis-je',
-    heading: 'J’ai été chef d’entreprise. Aujourd’hui, je crée des sites pour la vôtre.',
+    heading: 'J’ai tenu un restaurant pendant 6 ans. Je sais ce que vous vivez.',
     stats: [
-      { value: '15', label: 'mois sur la route' },
-      { value: '30', label: 'pays traversés' },
-      { value: '15 000', label: 'km à vélo, de la France au Japon' },
-      { value: '1', label: 'restaurant, tenu puis vendu' },
+      { value: '12', label: 'ans devant le four' },
+      { value: '6', label: 'ans patron de mon restaurant' },
+      { value: '15 000', label: 'km à vélo jusqu’au Japon' },
     ],
     chapters: [
       {
         label: 'Avant',
         place: 'Italie → France',
         title: 'Derrière le comptoir',
-        text: 'Je suis italien. J’ai étudié l’**informatique** en Italie, puis à vingt ans j’ai accepté un travail de trois mois dans une pizzeria en France. Je ne suis jamais reparti. J’ai ouvert mon propre restaurant, et le diriger m’a appris ce que tout chef d’entreprise sait : **même les plus petits détails comptent**.',
+        text: 'Je suis italien : c’est en Italie que j’ai appris le métier, **enfourneur puis pizzaiolo**. À vingt-trois ans, je suis venu en France pour trois mois dans une pizzeria. J’y suis resté, jusqu’à devenir **patron** de mon propre restaurant pendant six ans.',
       },
       {
         label: 'La route',
         place: 'France → Japon',
-        title: 'Quinze mois sur deux roues',
-        text: 'Ma passion pour la programmation ne m’avait jamais quitté. Alors j’ai vendu le restaurant, et ma compagne et moi avons pris une longue pause : nous voulions comprendre comment reconstruire notre travail, et ce que nous voulions vraiment faire. Nous avons acheté deux vélos et nous sommes partis. Quelque part sur la route, j’ai décidé de devenir **développeur web**, et depuis je me forme aux meilleures technologies pour rester en phase avec le marché d’aujourd’hui.',
+        title: 'Une pause à vélo',
+        text: 'J’ai vendu le restaurant et je suis parti **quinze mois à vélo jusqu’au Japon**. Je voulais prendre le temps de savoir quoi faire ensuite, loin de la cuisine. Sur la route, j’ai décidé de faire de mes passions un métier.',
       },
       {
         label: 'Aujourd’hui',
-        place: 'Lyon',
-        title: 'Des sites web sur mesure',
-        text: 'Aujourd’hui, je vis **près de Lyon** et je crée des **sites web sur mesure**, avec plein d’idées et la patience de quelqu’un qui a été de l’autre côté du comptoir. J’aime la vue d’ensemble et les petits détails. Votre site mérite les deux.',
+        place: 'Lyon – Roanne',
+        title: 'Le web, la photo et la pizza',
+        text: 'Je crée des **sites**, je **photographie vos plats** et je **forme au four à bois**, avec la patience de quelqu’un qui a été de votre côté du comptoir.',
       },
     ],
     photo: {

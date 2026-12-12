@@ -150,12 +150,11 @@ export const it: Content = {
 
   about: {
     label: '02 — Chi sono',
-    heading: 'Ho gestito un’attività. Ora creo siti web per chi ne ha una.',
+    heading: 'Ho gestito un ristorante per 6 anni. So cosa vivi ogni giorno.',
     stats: [
-      { value: '15', label: 'mesi in viaggio' },
-      { value: '30', label: 'paesi attraversati' },
-      { value: '15.000', label: 'km in bici, dalla Francia al Giappone' },
-      { value: '1', label: 'ristorante, gestito e venduto' },
+      { value: '12', label: 'anni davanti al forno' },
+      { value: '6', label: 'anni titolare del mio ristorante' },
+      { value: '15.000', label: 'km in bici fino al Giappone' },
     ],
     // Le parole tra **doppi asterischi** vengono evidenziate
     chapters: [
@@ -163,19 +162,19 @@ export const it: Content = {
         label: 'Prima',
         place: 'Italia → Francia',
         title: 'Dietro il bancone',
-        text: 'Sono italiano. Ho studiato **informatica** in Italia, poi a vent’anni ho accettato un lavoro di tre mesi in una pizzeria in Francia. Non me ne sono più andato. Ho aperto il mio ristorante, e gestirlo mi ha insegnato quello che ogni imprenditore sa: **anche i dettagli più piccoli contano**.',
+        text: 'Sono italiano: è in Italia che ho imparato il mestiere, **al forno e poi come pizzaiolo**. A ventitré anni sono venuto in Francia per tre mesi in una pizzeria. Ci sono rimasto, fino a diventare **titolare** del mio ristorante per sei anni.',
       },
       {
         label: 'La strada',
         place: 'Francia → Giappone',
-        title: 'Quindici mesi su due ruote',
-        text: 'La passione per la programmazione non se n’era mai andata. Così ho venduto il ristorante, e io e la mia compagna ci siamo presi una lunga pausa: volevamo capire come ricostruire il nostro lavoro, e cosa fare davvero. Abbiamo comprato due bici e siamo partiti. Da qualche parte lungo la strada ho deciso di diventare **sviluppatore web**, e da allora studio le migliori tecnologie per stare al passo con il mercato di oggi.',
+        title: 'Una pausa in bici',
+        text: 'Ho venduto il ristorante e sono partito per **quindici mesi in bici fino al Giappone**. Volevo prendermi il tempo per capire cosa fare dopo, lontano dalla cucina. Lungo la strada ho deciso di fare delle mie passioni un mestiere.',
       },
       {
         label: 'Oggi',
-        place: 'Lione',
-        title: 'Siti web su misura',
-        text: 'Oggi vivo **vicino a Lione** e creo **siti web su misura**, con tante idee e la pazienza di chi è stato dall’altra parte del bancone. Amo il quadro generale e i piccoli dettagli. Il tuo sito merita entrambi.',
+        place: 'Lione – Roanne',
+        title: 'Il web, la foto e la pizza',
+        text: 'Creo **siti**, **fotografo i tuoi piatti** e **insegno il forno a legna**, con la pazienza di chi è stato dalla tua parte del bancone.',
       },
     ],
     photo: {

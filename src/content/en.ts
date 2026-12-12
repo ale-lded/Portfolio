@@ -39,6 +39,24 @@ export const hero = {
   phases: ['1/3 · Idea', '2/3 · Code', '3/3 · Work'],
 }
 
+/** The restaurant hero: the fire in the dark opens onto the kitchen, then the dishes come in */
+export const kitchen = {
+  label: 'Websites and photos for restaurants',
+  title: 'Websites and photos for restaurants.',
+  sub: 'By a former restaurant owner · Lyon – Roanne',
+  packs: 'See the packages',
+  whatsapp: 'WhatsApp',
+  hint: 'scroll',
+  chefAlt: 'Alessio topping a pizza, the wood-fired oven burning behind him, in his former restaurant.',
+  platesTitle: 'Your dishes, photographed on site.',
+  platesText: 'One session during or outside service, editing included.',
+  plates: [
+    'Mussel risotto, seen from above.',
+    'Braised beef cheek, crisp polenta and cherry tomatoes.',
+    'White pizza with mussels and purple potatoes, seen from above.',
+  ],
+}
+
 /**
  * The code window the title crumbles into: the example site's home page, written as HTML.
  * Its lines are made from work.demo.page (scene/code.ts), so they always say what the page says.

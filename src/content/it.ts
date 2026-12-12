@@ -35,6 +35,23 @@ export const it: Content = {
     phases: ['1/3 · Idea', '2/3 · Codice', '3/3 · Lavori'],
   },
 
+  kitchen: {
+    label: 'Siti web e foto per ristoranti',
+    title: 'Siti web e foto per ristoranti.',
+    sub: 'Da un ex ristoratore · Lione – Roanne',
+    packs: 'Vedi i pacchetti',
+    whatsapp: 'WhatsApp',
+    hint: 'scorri',
+    chefAlt: 'Alessio guarnisce una pizza davanti al forno a legna acceso, nel suo ex ristorante.',
+    platesTitle: 'I tuoi piatti, fotografati nel tuo locale.',
+    platesText: 'Una sessione durante o fuori dal servizio, ritocco incluso.',
+    plates: [
+      'Risotto alle cozze, visto dall’alto.',
+      'Guancia di manzo brasata, polenta croccante e pomodorini.',
+      'Pizza bianca con cozze e patate viola, vista dall’alto.',
+    ],
+  },
+
   code: {
     file: 'index.html',
     lang: 'HTML',

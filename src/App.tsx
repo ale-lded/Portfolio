@@ -1,10 +1,10 @@
 import { About } from './components/About'
 import { Backstage } from './components/backstage/Backstage'
 import { Contact } from './components/Contact'
+import { Kitchen } from './components/kitchen/Kitchen'
 import { Nav } from './components/Nav'
 import { Services } from './components/Services'
 import { StackStage } from './components/stack/StackStage'
-import { Stage } from './components/stage/Stage'
 import { TerminalHost } from './components/terminal/TerminalHost'
 
 export default function App() {
@@ -13,7 +13,7 @@ export default function App() {
       <span id="top" />
       <Nav />
       <main>
-        <Stage />
+        <Kitchen />
         <About />
         <Services />
         <StackStage />

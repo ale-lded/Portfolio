@@ -36,6 +36,23 @@ export const fr: Content = {
     phases: ['1/3 · Idée', '2/3 · Code', '3/3 · Projets'],
   },
 
+  kitchen: {
+    label: 'Sites web et photos pour restaurants',
+    title: 'Sites web et photos pour restaurants.',
+    sub: 'Par un ancien restaurateur · Lyon – Roanne',
+    packs: 'Voir les packs',
+    whatsapp: 'WhatsApp',
+    hint: 'défiler',
+    chefAlt: 'Alessio garnit une pizza devant le four à bois allumé, dans son ancien restaurant.',
+    platesTitle: 'Vos plats, photographiés chez vous.',
+    platesText: 'Une séance pendant ou hors service, retouches comprises.',
+    plates: [
+      'Risotto aux moules, vu de dessus.',
+      'Joue de bœuf braisée, polenta croustillante et tomates cerises.',
+      'Pizza blanche aux moules et pommes de terre violettes, vue de dessus.',
+    ],
+  },
+
   code: {
     file: 'index.html',
     lang: 'HTML',

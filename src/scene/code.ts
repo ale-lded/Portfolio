@@ -1,20 +1,19 @@
 import { work } from '../content'
 
-const page = work.demo.page
+const kadolu = work.kadolu
 
 /**
- * The code the title crumbles into: the example site's home page as HTML, written from the
- * page's own copy, so every line says exactly what the page will show. Line i lands on the
- * element marked data-line="i" in components/stage/Work.tsx.
+ * The code the title crumbles into: Kadolu's card in the projects tab, as HTML, written from
+ * the card's own copy, so every line says exactly what the card will show. Line i lands on
+ * the element marked data-line="i" in components/stage/Work.tsx. The first line, all tag, is
+ * the preview of the app: its outline draws itself, and the editor docks into it.
  */
 export const CODE_LINES: readonly string[] = [
-  `<nav>${page.brand}</nav>`,
-  `<h1>${page.title[0]}`,
-  `    ${page.title[1]}</h1>`,
-  `<p>${page.lead[0]}`,
-  `   ${page.lead[1]}</p>`,
-  `<a>${page.book}</a>`,
-  `<img src="${page.photoFile}">`,
+  `<iframe src="${kadolu.href}">`,
+  `<h3>${kadolu.tab}</h3>`,
+  `<p>${kadolu.lines[0]}`,
+  `   ${kadolu.lines[1]}</p>`,
+  `<a>${kadolu.cta}</a>`,
 ]
 
 /** The colour family of each character (ParticleScene maps them onto the palette) */

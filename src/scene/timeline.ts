@@ -2,18 +2,18 @@ import { hero } from '../content'
 import { CODE_LINES } from './code'
 
 /**
- * The stage's scroll (Stage.css): 120vh build the first example site, then 130vh slide
- * the window along to the other three pages, with a pause on each. BUILD is the build's
- * share of the whole sequence; the build's moments below are written on its own 0 → 1 and
- * scaled into place, so lengthening the slides never changes how the build plays.
+ * The stage's scroll (Stage.css): 120vh build Kadolu's page, then 15vh where the finished
+ * work holds still before the "Chi sono" print comes up over it. BUILD is the build's share
+ * of the whole sequence; the build's moments below are written on its own 0 → 1 and scaled
+ * into place, so changing the hold never changes how the build plays.
  */
-export const SEQUENCE_VH = 250
+export const SEQUENCE_VH = 135
 export const BUILD = 120 / SEQUENCE_VH
 
 /**
  * Every moment of the build, as a fraction of the build's scroll (0 → 1).
  * Phases: 0–0.13 hero · 0.13–0.57 crumble into code · 0.57–0.64 the code, readable
- * · 0.64–0.90 the site draws itself and each line moves into it · 0.90–1 still.
+ * · 0.64–0.90 the page draws itself and each line moves into it · 0.90–1 still.
  */
 const BUILD_T = {
   hintOut: [0.003, 0.028],
@@ -59,26 +59,7 @@ const scale = <O extends Record<string, number | readonly number[]>>(o: O, k: nu
   ) as { [K in keyof O]: Scaled<O[K]> }
 
 /** Every moment of the sequence, as a fraction of the stage scroll (0 → 1) */
-export const T = {
-  ...scale(BUILD_T, BUILD),
-  /** Once the first page is built, the window slides on to each of the others in turn;
-   *  between two slides the page holds still long enough to be read */
-  slides: [
-    [0.54, 0.64],
-    [0.7, 0.8],
-    [0.86, 0.96],
-  ] as [number, number][],
-}
-
-/** Where the rail is at p: 0 on the first page, 1 on the second, and so on */
-export const railAt = (p: number) =>
-  T.slides.reduce((at, [a, b]) => {
-    const t = Math.min(1, Math.max(0, (p - a) / (b - a)))
-    return at + t * t * (3 - 2 * t)
-  }, 0)
-
-/** Where the scroll shows page i at rest: in the pause after the slide that brings it in */
-export const pageAt = (i: number) => (i === 0 ? (T.pickerIn[1] + T.slides[0][0]) / 2 : T.slides[i - 1][1] + 0.025)
+export const T = scale(BUILD_T, BUILD)
 
 const LAST_LINE = CODE_LINES.length - 1
 

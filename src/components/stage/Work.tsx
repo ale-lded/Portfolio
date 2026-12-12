@@ -1,271 +1,335 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 import { work } from '../../content'
 import { pageLang } from '../../lib/lang'
 
-/** The four pages, in the order the scroll brings them: two example sites, Folio, this site */
-const PICKS = ['bistro', 'carpenter', 'folio', 'site'] as const
-type Pick = (typeof PICKS)[number]
-export const PAGE_COUNT = PICKS.length
-
-/** The stage tells the window which page the scroll has brought into view */
-export type WorkHandle = { setIndex(i: number): void }
-
-/** Fired on .work when a visitor picks a page: the stage scrolls to where it shows */
-export const PICK_EVENT = 'work:pick'
-
 /**
- * Phones and tablets: the window's pages are swiped by hand, with dots and the open page's
- * line under the window, instead of sliding with the scroll (Stage.css has the same width)
+ * Two tabs: my own projects first, then the sites for businesses (two examples for now,
+ * until real clients take their place). Each tab is a row of cards in up to three columns,
+ * that slides sideways with arrows once there are more than fit. The code writes the first
+ * project's card at the start of the stage (Stage.tsx, scene/code.ts).
  */
+const PROJECTS = ['kadolu', 'folio'] as const
+const EXAMPLES = ['bistro', 'carpenter'] as const
+type Project = (typeof PROJECTS)[number]
+type Example = (typeof EXAMPLES)[number]
+const TABS = [
+  { id: 'own', count: PROJECTS.length },
+  { id: 'clients', count: EXAMPLES.length },
+] as const
+
+/** The stage brings the work back to the projects tab, before the code writes it again */
+export type WorkHandle = { reset(): void }
+
+/** Phones and tablets: the stage holds just the build (Stage.css has the same width) */
 export const SWIPE = '(max-width: 960px)'
 
-const copyOf = (pick: Pick) =>
-  pick === 'bistro' ? work.demo : pick === 'carpenter' ? work.carpenter : pick === 'folio' ? work.folio : work.site
+const EXAMPLE_COPY = { bistro: work.demo, carpenter: work.carpenter }
 
-/**
- * The work, in one browser window, with a paper card per page beside it. The pages sit
- * side by side on a rail that the scroll slides along (Stage.tsx): the code writes the
- * first one, line by line, into the elements marked data-line (ParticleScene), then the
- * scroll brings in the others. A card is a shortcut: it scrolls to its page.
- */
 export const Work = forwardRef<WorkHandle>(function Work(_, ref) {
-  const [index, setIndex] = useState(0)
+  const [tab, setTab] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const picker = useRef<HTMLDivElement>(null)
-  const pagesRef = useRef<HTMLDivElement>(null)
-  useImperativeHandle(ref, () => ({ setIndex }), [])
 
-  // Phones: the page swiped into the window is the open one
-  useEffect(() => {
-    const pages = pagesRef.current
-    if (!pages) return
-    const onScroll = () => {
-      if (!window.matchMedia(SWIPE).matches || !pages.clientWidth) return
-      setIndex(Math.min(PICKS.length - 1, Math.round(pages.scrollLeft / pages.clientWidth)))
-    }
-    pages.addEventListener('scroll', onScroll, { passive: true })
-    return () => pages.removeEventListener('scroll', onScroll)
-  }, [])
+  useImperativeHandle(
+    ref,
+    () => ({
+      reset() {
+        setTab(0)
+        root.current?.querySelectorAll('.cards__track').forEach((el) => el.scrollTo({ left: 0 }))
+      },
+    }),
+    [],
+  )
 
-  /** Phones: a dot swipes the window to its page */
-  const swipeTo = (i: number) => {
-    const pages = pagesRef.current
-    if (!pages) return
-    setIndex(i)
-    pages.scrollTo({ left: i * pages.clientWidth, behavior: 'smooth' })
-  }
-
-  const active = PICKS[index]
-
-  // Phones: the cards are a carousel, which follows the open one as the scroll moves on.
-  // Only the carousel scrolls, never the page
-  useEffect(() => {
-    const list = picker.current
-    const card = tabs.current[index]?.parentElement
-    if (!list || !card || list.scrollWidth <= list.clientWidth) return
-    list.scrollTo({ left: card.offsetLeft - list.offsetLeft - 20, behavior: 'smooth' })
-  }, [index])
-
-  const { folio, site, demo } = work
-
-  // The card lights up at once; the stage then scrolls to the page (without the stage,
-  // with reduced motion, the window simply shows it)
-  const choose = (i: number) => {
-    setIndex(i)
-    root.current?.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: i }))
-  }
-
-  // Arrow keys move between the cards, as in any row of tabs
-  const onKey = (e: KeyboardEvent, i: number) => {
-    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
-    if (!step) return
+  // Arrow keys move between the two tabs, as in any row of tabs
+  const onTabKey = (e: KeyboardEvent, t: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
     e.preventDefault()
-    const next = (i + step + PICKS.length) % PICKS.length
-    choose(next)
+    const next = (t + 1) % TABS.length
+    setTab(next)
     tabs.current[next]?.focus()
   }
 
-  const action = (href: string, label: string, external = false) => (
-    <a
-      className="picker__action picker__action--primary mono"
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-    >
-      {label} <span aria-hidden="true">{external ? '↗' : '→'}</span>
-    </a>
-  )
-
-  /** What each card says once it is open: a line about the page, and where it leads */
-  const more: Record<Pick, ReactNode> = {
-    bistro: (
-      <>
-        <p className="picker__desc">{demo.description}</p>
-        {action(demo.cta.href, demo.cta.label)}
-      </>
-    ),
-    carpenter: (
-      <>
-        <p className="picker__desc">{work.carpenter.description}</p>
-        {action(demo.cta.href, demo.cta.label)}
-      </>
-    ),
-    folio: (
-      <>
-        {/* On phones the window already says what it does: the card keeps the story */}
-        <p className="picker__desc picker__what">{folio.description}</p>
-        <p className="picker__desc picker__story">{folio.story}</p>
-        {action(folio.href, folio.cta, true)}
-      </>
-    ),
-    site: <p className="picker__desc">{site.description}</p>,
-  }
-
-  const status = active === 'bistro' ? demo.status : active === 'carpenter' ? work.carpenter.status : null
-  const pages = [<DemoPage key="d" />, <CarpenterPage key="c" />, <FolioPage key="f" />, <SitePage key="s" />]
-
   return (
-    <div className="work" ref={root} data-index={index}>
+    <div className="work" ref={root}>
       <div className="work__head mono">
         <span>{work.heading}</span>
-        <span>({String(PICKS.length).padStart(2, '0')})</span>
+        <span>({String(PROJECTS.length + EXAMPLES.length).padStart(2, '0')})</span>
       </div>
 
-      <div className="browser">
-        <div className="browser__bar">
-          <span className="browser__dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="browser__url mono">
-            <span aria-hidden="true">●</span> {copyOf(active).url}
-          </span>
-          {status && <span className="browser__badge mono">{status}</span>}
-        </div>
-
-        <div className="browser__view">
-          <div ref={pagesRef} id="work-pages" role="tabpanel" aria-labelledby={`tab-${active}`} className="browser__pages">
-            {/* The rail: Stage.tsx slides it with the scroll (data-index does it without motion) */}
-            <div className="rail">
-              {pages.map((page, i) => (
-                <div key={PICKS[i]} className={`rail__page rail__page--${PICKS[i]}`} inert={index !== i}>
-                  {page}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Phones: dots for the swiped pages, and the open page's name, line and link, large.
-          Every page's text shares one cell, so the block keeps the height of the longest */}
-      <div className="work__dots">
-        {PICKS.map((pick, i) => (
+      <div className="work__tabs" role="tablist" aria-label={work.tabsLabel}>
+        {TABS.map((t, ti) => (
           <button
-            key={pick}
+            key={t.id}
+            ref={(el) => {
+              tabs.current[ti] = el
+            }}
             type="button"
-            className={index === i ? 'is-on' : ''}
-            aria-label={copyOf(pick).tab}
-            aria-current={index === i}
-            onClick={() => swipeTo(i)}
-          />
-        ))}
-      </div>
-      <div className="work__info">
-        {PICKS.map((pick, i) => (
-          <div key={pick} className={`work__info-item${index === i ? ' is-on' : ''}`} inert={index !== i}>
-            <p className="work__info-title">
-              <span className="work__info-index mono">{String(i + 1).padStart(2, '0')}</span> {copyOf(pick).tab}
-              <span className="work__info-kind mono">{copyOf(pick).kind}</span>
-            </p>
-            <div className="work__info-more">{more[pick]}</div>
-          </div>
+            role="tab"
+            id={`work-tab-${t.id}`}
+            aria-controls={`work-panel-${t.id}`}
+            aria-selected={tab === ti}
+            tabIndex={tab === ti ? 0 : -1}
+            className={`work__tab${tab === ti ? ' is-on' : ''}`}
+            onClick={() => setTab(ti)}
+            onKeyDown={(e) => onTabKey(e, ti)}
+          >
+            {work.groups[t.id]}
+            <span className="work__tab-count mono">{String(t.count).padStart(2, '0')}</span>
+          </button>
         ))}
       </div>
 
-      {/* Cards of paper, like the "About" print: the whole card answers the click (the tab's
-          ::after stretches over it), the link inside stays a link of its own */}
-      <div className="picker" ref={picker} role="tablist" aria-label={work.tabsLabel}>
-        {PICKS.map((pick, i) => (
-          <div key={pick} role="presentation" className={`picker__item${index === i ? ' is-active' : ''}`}>
-            <button
-              ref={(el) => {
-                tabs.current[i] = el
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${pick}`}
-              aria-controls="work-pages"
-              aria-selected={index === i}
-              tabIndex={index === i ? 0 : -1}
-              className="picker__tab"
-              onClick={() => choose(i)}
-              onKeyDown={(e) => onKey(e, i)}
-            >
-              <span className="picker__index mono">{String(i + 1).padStart(2, '0')}</span>
-              <span className="picker__title">{copyOf(pick).tab}</span>
-              <span className="picker__kind mono">{copyOf(pick).kind}</span>
-            </button>
-            <div className="picker__more">{more[pick]}</div>
-          </div>
-        ))}
+      {/* My projects: free and ready to use, one card each */}
+      <div className="work__panel projects" id="work-panel-own" role="tabpanel" aria-labelledby="work-tab-own" hidden={tab !== 0}>
+        <CardRow copy={work.projects} count={PROJECTS.length}>
+          {PROJECTS.map((pick, i) => (
+            <ProjectCard key={pick} pick={pick} built={i === 0} />
+          ))}
+        </CardRow>
+      </div>
+
+      {/* Sites for businesses: the examples, one card each, the slot still open */}
+      <div className="work__panel" id="work-panel-clients" role="tabpanel" aria-labelledby="work-tab-clients" hidden={tab !== 1}>
+        <CardRow copy={work.examples} count={EXAMPLES.length}>
+          {EXAMPLES.map((pick) => (
+            <ExampleCard key={pick} pick={pick} />
+          ))}
+        </CardRow>
       </div>
     </div>
   )
 })
 
 /**
- * An example site for a local business: a made-up bistro, with room for the client's
- * photos. data-line="i" is where line i of the code lands (with data-box, its outline
- * draws itself too); data-draw marks what comes up after the code has landed.
+ * A line about the cards, then the cards in a row: as many columns as cards, three at most
+ * (Stage.css); past that the row slides, and the arrows show, only when it can
  */
+function CardRow({ copy, count, children }: { copy: { intro: string; prev: string; next: string }; count: number; children: ReactNode }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = useState({ prev: false, next: false })
+
+  const measure = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    const prev = el.scrollLeft > 4
+    const next = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    setEdges((e) => (e.prev === prev && e.next === next ? e : { prev, next }))
+  }, [])
+
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    measure()
+    const resize = new ResizeObserver(measure)
+    resize.observe(el)
+    el.addEventListener('scroll', measure, { passive: true })
+    return () => {
+      resize.disconnect()
+      el.removeEventListener('scroll', measure)
+    }
+  }, [measure])
+
+  /** One card on, or back: the width of a card and the gap after it */
+  const slide = (dir: 1 | -1) => {
+    const el = track.current
+    const card = el?.firstElementChild as HTMLElement | null
+    if (!el || !card) return
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' })
+  }
+
+  return (
+    <>
+      <div className="cards__head">
+        <p className="cards__intro">{copy.intro}</p>
+        {(edges.prev || edges.next) && (
+          <div className="cards__arrows">
+            <button type="button" aria-label={copy.prev} disabled={!edges.prev} onClick={() => slide(-1)}>
+              <span aria-hidden="true">←</span>
+            </button>
+            <button type="button" aria-label={copy.next} disabled={!edges.next} onClick={() => slide(1)}>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="cards__track" ref={track} style={{ '--cards': count } as CSSProperties}>
+        {children}
+      </div>
+    </>
+  )
+}
+
+const PREVIEWS: Record<Project, () => ReactNode> = { kadolu: () => <KadoluPage />, folio: () => <FolioPage /> }
+const EXAMPLE_PAGES: Record<Example, () => ReactNode> = { bistro: () => <DemoPage />, carpenter: () => <CarpenterPage /> }
+
+/**
+ * A project's card: a live preview of its home page, its name, two lines about it and the
+ * link to it. On the card the code writes (built), data-line="i" is where line i of the
+ * code lands (with data-box, its outline draws itself too), data-draw what comes up after,
+ * and data-frame the card itself, which fills in as the page does. The other cards come up
+ * whole, after the code.
+ */
+function ProjectCard({ pick, built }: { pick: Project; built: boolean }) {
+  const p = work[pick]
+  const line = (i: number) => (built ? { 'data-line': String(i) } : {})
+  const box = built ? { 'data-box': '' } : {}
+  const draw = built ? { 'data-draw': '' } : {}
+  return (
+    <article className={`project project--${pick}`} {...(built ? { 'data-frame': '' } : { 'data-draw': '' })}>
+      {/* A picture of the app, for the eyes only: the link under it opens the app */}
+      <div className="project__preview" aria-hidden="true" {...line(0)} {...box}>
+        <div className="project__bar" {...draw}>
+          <i />
+          <i />
+          <i />
+          <span className="project__url mono">{p.url}</span>
+          <span className="project__free mono">{work.projects.free}</span>
+        </div>
+        <Scaled {...draw}>{PREVIEWS[pick]()}</Scaled>
+      </div>
+      <div className="project__body">
+        <p className="project__name">
+          <span {...line(1)}>{p.tab}</span>
+          <span className="project__kind mono" {...draw}>
+            {p.kind}
+          </span>
+        </p>
+        <p className="project__desc">
+          <span {...line(2)}>{p.lines[0]}</span>
+          <br />
+          <span {...line(3)}>{p.lines[1]}</span>
+        </p>
+        <a className="project__link" href={p.href} target="_blank" rel="noreferrer" {...line(4)} {...box}>
+          {p.cta}
+        </a>
+      </div>
+    </article>
+  )
+}
+
+/** An example site's card: the same shape, its slot still open, and the way to book it */
+function ExampleCard({ pick }: { pick: Example }) {
+  const e = EXAMPLE_COPY[pick]
+  return (
+    <article className={`project project--${pick}`}>
+      <div className="project__preview" aria-hidden="true">
+        <div className="project__bar">
+          <i />
+          <i />
+          <i />
+          <span className="project__url mono">{e.url}</span>
+          <span className="project__free project__free--slot mono">{e.status}</span>
+        </div>
+        <Scaled>{EXAMPLE_PAGES[pick]()}</Scaled>
+      </div>
+      <div className="project__body">
+        <p className="project__name">
+          <span>{e.tab}</span>
+          <span className="project__kind mono">{e.kind}</span>
+        </p>
+        <p className="project__desc project__desc--long">{e.description}</p>
+        <a className="project__link project__link--ask" href={work.demo.cta.href}>
+          {work.demo.cta.label}
+        </a>
+      </div>
+    </article>
+  )
+}
+
+/**
+ * How wide a preview's page is laid out before it is scaled down: a computer's window, or on
+ * phones and tablets (where the pages take their phone layout, Stage.css) a phone's screen
+ */
+const virtualWidth = () => (window.matchMedia(SWIPE).matches ? 420 : 1100)
+
+/** A page shown small: laid out virtualWidth() wide, as tall as the preview allows, and scaled */
+function Scaled({ children, ...rest }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => {
+      const w = el.clientWidth
+      if (!w) return
+      const vw = virtualWidth()
+      const k = w / vw
+      el.style.setProperty('--vw', `${vw}px`)
+      el.style.setProperty('--k', k.toFixed(4))
+      el.style.setProperty('--vh', `${(el.clientHeight / k).toFixed(1)}px`)
+    }
+    fit()
+    const resize = new ResizeObserver(fit)
+    resize.observe(el)
+    return () => resize.disconnect()
+  }, [])
+  return (
+    <div className="scaled" ref={box} {...rest}>
+      <div className="scaled__page" inert>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+/** An example site for a local business: a made-up bistro, with room for the client's photos */
 function DemoPage() {
   const { page } = work.demo
   return (
     <div className="demo">
       <div className="demo__nav">
-        <span className="demo__brand" data-line="0">
+        <span className="demo__brand">
           {page.brand}
         </span>
-        <span className="demo__links" data-draw="">
+        <span className="demo__links">
           {page.links.map((link) => (
             <span key={link}>{link}</span>
           ))}
         </span>
-        <span className="demo__label mono" data-draw="">
+        <span className="demo__label mono">
           {page.label}
         </span>
       </div>
       <div className="demo__hero">
         <div className="demo__copy">
-          <p className="demo__kicker mono" data-draw="">
+          <p className="demo__kicker mono">
             {page.kicker}
           </p>
           <p className="demo__title">
-            <span data-line="1">{page.title[0]}</span>
+            <span>{page.title[0]}</span>
             <br />
-            <span data-line="2">{page.title[1]}</span>
+            <span>{page.title[1]}</span>
           </p>
           <p className="demo__lead">
-            <span data-line="3">{page.lead[0]}</span>
+            <span>{page.lead[0]}</span>
             <br />
-            <span data-line="4">{page.lead[1]}</span>
+            <span>{page.lead[1]}</span>
           </p>
           <div className="demo__buttons" aria-hidden="true">
-            <span className="demo__button demo__button--primary" data-line="5" data-box="">
+            <span className="demo__button demo__button--primary">
               {page.book}
             </span>
-            <span className="demo__button" data-draw="">
+            <span className="demo__button">
               {page.menu}
             </span>
           </div>
         </div>
-        <div className="demo__photo" data-line="6" data-box="">
+        <div className="demo__photo">
           <img src="/examples/bistro.jpg" width={1000} height={666} alt={page.alt} decoding="async" />
         </div>
       </div>
-      <ul className="demo__info" data-draw="">
+      <ul className="demo__info">
         {page.info.map((item) => (
           <li key={item.label}>
             <span className="mono">{item.label}</span> {item.value}
@@ -322,6 +386,61 @@ function CarpenterPage() {
   )
 }
 
+/** Kadolu's gift box, the "o" of its name: drawn the way the app draws it (Logo.tsx there) */
+function GiftBox() {
+  return (
+    <svg className="kadolu__box" viewBox="0 0 50 54" aria-hidden="true">
+      <rect x="3" y="14" width="44" height="38" rx="11" fill="#b0502a" />
+      <rect x="21" y="14" width="8" height="38" fill="#f7e4d9" />
+      <rect x="3" y="29" width="44" height="8" fill="#f7e4d9" />
+      <path d="M25 14C17 2 7 4 10 11c2 4 10 4 15 3Zm0 0c8-12 18-10 15-3-2 4-10 4-15 3Z" fill="#8c3c1c" />
+    </svg>
+  )
+}
+
+/** Kadolu's home page, rebuilt in its own warm colours (the preview on its card) */
+function KadoluPage() {
+  const { href, page } = work.kadolu
+  return (
+    // The app speaks Italian and French: the English page shows it in French
+    <div className="kadolu" lang={pageLang === 'it' ? 'it' : 'fr'}>
+      <p className="kadolu__logo" role="img" aria-label="Kadolu">
+        kad
+        <GiftBox />
+        lu
+      </p>
+      <p className="kadolu__title">
+        <span>{page.title[0]}</span>
+        <br />
+        <span>{page.title[1]}</span>
+      </p>
+      <p className="kadolu__text">
+        <span>{page.lead[0]}</span> <span>{page.lead[1]}</span>
+        <br />
+        <span>{page.more}</span>
+      </p>
+      {/* Kadolu's own button: it opens the app */}
+      <a className="kadolu__button" href={href} target="_blank" rel="noreferrer">
+        {page.cta}
+      </a>
+      <p className="kadolu__free">
+        {page.free}
+      </p>
+      <ol className="kadolu__steps">
+        {page.steps.map((step) => (
+          <li key={step.title}>
+            <span className="kadolu__emoji" aria-hidden="true">
+              {step.emoji}
+            </span>
+            <span className="kadolu__step">{step.title}</span>
+            <span className="kadolu__step-text">{step.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 /** Folio's home page, rebuilt in its own light colours */
 function FolioPage() {
   const { href, page, cta } = work.folio
@@ -353,39 +472,6 @@ function FolioPage() {
         <div className="folio__shot">
           <img src="/projects/folio-shelf.jpg" width={980} height={670} alt={page.alt} loading="lazy" decoding="async" />
         </div>
-      </div>
-    </div>
-  )
-}
-
-/** This site: its first screen, and the two surprises it hides */
-function SitePage() {
-  const { site } = work
-  return (
-    <div className="sitepage">
-      <img
-        className="sitepage__shot"
-        src={`/og/og-${pageLang}.jpg`}
-        width={1200}
-        height={630}
-        alt={site.alt}
-        loading="lazy"
-        decoding="async"
-      />
-      <div className="sitepage__panel">
-        <p className="sitepage__heading">
-          {site.heading} <span className="sitepage__note mono">{site.note}</span>
-        </p>
-        <ol className="sitepage__items">
-          {site.items.map((item, i) => (
-            <li key={item.name}>
-              <p className="sitepage__name">
-                <span className="mono">{String(i + 1).padStart(2, '0')}</span> {item.name}
-              </p>
-              <p className="sitepage__text">{item.text}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </div>
   )

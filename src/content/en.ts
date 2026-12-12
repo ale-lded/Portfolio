@@ -49,8 +49,8 @@ export const code = {
 }
 
 /**
- * The work: one browser window, and under it a picker with a block per page. The code
- * writes the first one, an example site for a local business; then Folio and this site.
+ * The work, in two tabs of cards: my own free apps (the code writes Kadolu's card), then
+ * example sites for businesses.
  */
 export const work = {
   heading: '01 — Work and examples',
@@ -61,11 +61,9 @@ export const work = {
     kind: 'PDF tool',
     url: 'folio.alessiomura.fr',
     href: 'https://folio.alessiomura.fr',
-    description: 'Merge, split, compress and sign your PDFs. Free, ad-free, right in your browser.',
     tags: ['Free', 'No ads', 'Private'],
-    cta: 'Use Folio for free',
-    /** A second line on its card: why it exists, and that it's free to use */
-    story: 'I built it to always have a simple PDF tool at hand. Now you can use it too: no sign-up, and your files never leave your device.',
+    lines: ['Merge, split, compress and sign', 'your PDFs, right in your browser.'],
+    cta: 'Open Folio',
     /** Folio's own home page, in English like the app */
     page: {
       badge: 'Your files never leave your device',
@@ -75,24 +73,32 @@ export const work = {
       alt: 'Folio’s bookshelf of PDF tools, with the Split tool pulled out and open.',
     },
   },
-  site: {
-    tab: 'This site',
-    kind: 'Portfolio',
-    url: 'alessiomura.fr',
-    description: 'The site you are looking at, designed and built by me, with care in every detail.',
-    alt: 'The first screen of this site.',
-    heading: 'Two surprises hidden here',
-    items: [
-      {
-        name: 'A pixel out of place',
-        text: 'Click it, near the spotlight on the first screen, for a one-lap race backstage. Beat the record.',
-      },
-      {
-        name: 'A dead pixel',
-        text: 'Grey, top right on the first screen and at the bottom of the page after the copyright. It opens a terminal for secret notes.',
-      },
-    ],
-    note: '(desktop only)',
+  /** The two tabs: my own projects, then sites for businesses */
+  groups: { clients: 'For businesses', own: 'My own projects' },
+  /** The projects tab: a line over the cards, the tag on each, the arrows (once there are more than three) */
+  projects: { intro: 'My own web apps: free, no sign-up, ready to use.', free: 'Free', prev: 'Previous project', next: 'Next project' },
+  examples: { intro: 'Example sites for shops and craftspeople: the spot is open for yours.', prev: 'Previous example', next: 'Next example' },
+  kadolu: {
+    tab: 'Kadolu',
+    kind: 'Wish list app',
+    url: 'kadolu.app',
+    href: 'https://kadolu.app',
+    /** Two short lines on its card: the code writes them at the start (scene/code.ts) */
+    lines: ['A wish list you share with a link:', 'no gift is ever bought twice.'],
+    cta: 'Open Kadolu',
+    /** Kadolu's own home page, the card's preview, in French: the app speaks French and Italian */
+    page: {
+      title: ["La liste d'envies à", 'partager avec un lien'],
+      lead: ['Pour une naissance,', 'un anniversaire, Noël.'],
+      more: "Ceux qui t'aiment choisissent quoi t'offrir, et la surprise reste une surprise.",
+      cta: 'Crée ta liste',
+      free: 'Gratuit, même sans inscription.',
+      steps: [
+        { emoji: '✍️', title: 'Ajoute tes envies', text: 'Un lien vers une boutique, ou juste une idée.' },
+        { emoji: '💌', title: 'Partage le lien', text: 'Sur WhatsApp, par e-mail, où tu veux.' },
+        { emoji: '🎁', title: 'Pas de doublons', text: 'Qui offre réserve, et les autres le voient déjà réservé.' },
+      ],
+    },
   },
   demo: {
     tab: 'Bistro',

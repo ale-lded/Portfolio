@@ -4,6 +4,8 @@ import '@fontsource-variable/inter'
 import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/geist'
+// Kadolu's own face, for its page in the work window (the code writes it, Stage.tsx)
+import '@fontsource-variable/nunito'
 import './index.css'
 import App from './App.tsx'
 import { restoreScroll, settleLang } from './lib/lang'

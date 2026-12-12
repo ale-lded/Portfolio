@@ -8,12 +8,12 @@ import { useReducedMotion } from '../../lib/useReducedMotion'
 import { ParticleScene, type LandingText, type LineTarget } from '../../scene/ParticleScene'
 import { CODE_LINES } from '../../scene/code'
 import { textLinesFromElement, type Rect } from '../../scene/sample'
-import { BUILD, lineLanded, pageAt, PHASES, railAt, T } from '../../scene/timeline'
+import { BUILD, lineLanded, PHASES, T } from '../../scene/timeline'
 import { PhaseIndicator } from '../PhaseIndicator'
 import { Bug } from '../backstage/Bug'
 import { PodiumLight } from '../PodiumLight'
 import { Hero } from './Hero'
-import { PAGE_COUNT, PICK_EVENT, SWIPE, Work, type WorkHandle } from './Work'
+import { SWIPE, Work, type WorkHandle } from './Work'
 import './Stage.css'
 
 /**
@@ -54,20 +54,15 @@ export function Stage() {
     let parts = heroParts()
     const work = sticky.querySelector<HTMLElement>('.work')!
     const workHead = work.querySelector<HTMLElement>('.work__head')!
-    const browser = work.querySelector<HTMLElement>('.browser')!
-    const pickers = [...work.querySelectorAll<HTMLElement>('.picker, .work__dots, .work__info')]
-    const pages = work.querySelector<HTMLElement>('.browser__pages')!
-    /** Phones: the pages are swiped by hand, so the stage is only as long as the build */
+    const pickers = [...work.querySelectorAll<HTMLElement>('.work__tabs, .cards__head')]
+    /** Phones and tablets: the stage is only as long as the build */
     const swipe = window.matchMedia(SWIPE)
-    const demo = work.querySelector<HTMLElement>('.rail__page--bistro')!
-    // Line i of the code lands on lineEls[i]; the parts marked data-draw come up after
-    const lineEls = CODE_LINES.map((_, i) => demo.querySelector<HTMLElement>(`[data-line="${i}"]`))
-    const drawEls = [...demo.querySelectorAll<HTMLElement>('[data-draw]')]
-    const rail = work.querySelector<HTMLElement>('.rail')!
-    /** The page the rail shows, as last told to the window */
-    let shownPage = 0
-    /** A card was clicked: the page the scroll is on its way to, and since when */
-    let picked: { page: number; at: number } | null = null
+    // The code writes the first project's card (data-frame), Kadolu's
+    const card = work.querySelector<HTMLElement>('[data-frame]')!
+    // Line i of the code lands on lineEls[i]; the parts marked data-draw come up after,
+    // the other cards with them
+    const lineEls = CODE_LINES.map((_, i) => card.querySelector<HTMLElement>(`[data-line="${i}"]`))
+    const drawEls = [...work.querySelectorAll<HTMLElement>('.projects [data-draw]')]
 
     const scene = new ParticleScene(canvasRef.current!)
     let current = 0
@@ -87,18 +82,6 @@ export function Stage() {
     let trimTimer = 0
     const anchor = stage.querySelector<HTMLElement>('.stage__anchor')!
 
-    /**
-     * A second latch, on wide screens, for the slides: once the window has reached the last
-     * example site, scrolling back up never slides it back through the others. It stays on
-     * the page it shows, the slides' scroll is trimmed away like the build's, and the cards
-     * become plain tabs: a click moves the window to its page, the page itself stays put.
-     * Re-armed with the other latch, back at the very top.
-     */
-    const slidesDone = T.slides[T.slides.length - 1][1]
-    let railLatched = false
-    /** While railLatched: the page in the window */
-    let pinned = PAGE_COUNT - 1
-
     // The stage's last screen (Stage.css) is not part of the sequence: the window holds
     // still there while the "Chi sono" print slides over it. Measured against the pinned
     // scene (100vh), not window.innerHeight, which a phone's toolbar changes as it moves
@@ -110,8 +93,8 @@ export function Stage() {
     const scale = () => (swipe.matches ? BUILD : 1)
     /** Where the build is complete, and the hero's stretch at the top, as raw scroll (0 → 1) */
     const builtAt = () => T.pickerIn[1] / scale()
-    /** Where the latched part ends: the build, or the build and the slides */
-    const latchedTo = () => (railLatched ? slidesDone : T.pickerIn[1])
+    /** Where the latched part ends: the build */
+    const latchedTo = () => T.pickerIn[1]
     const heroStretch = () => (sticky.offsetHeight * 0.3) / Math.max(1, fullLength())
     const progress = () => {
       const total = fullLength()
@@ -125,11 +108,6 @@ export function Stage() {
       clamp((-stage.getBoundingClientRect().top - sequenceLength()) / Math.max(1, sticky.offsetHeight))
 
     const build = () => {
-      // The code lands on the first page: measure it where it sits before the rail moves
-      const railShift = rail.style.transform
-      rail.style.transform = ''
-      const swiped = pages.scrollLeft
-      pages.scrollLeft = 0
       const previous = parts.title
       parts = heroParts()
       const { title } = parts
@@ -157,9 +135,7 @@ export function Stage() {
         const box = el.dataset.box !== undefined ? { rect: rel(el.getBoundingClientRect()), radius: parseFloat(cs.borderTopLeftRadius) || 0 } : undefined
         return { text, box }
       })
-      const frame = { rect: rel(browser.getBoundingClientRect()), radius: parseFloat(getComputedStyle(browser).borderTopLeftRadius) || 0 }
-      rail.style.transform = railShift
-      pages.scrollLeft = swiped
+      const frame = { rect: rel(card.getBoundingClientRect()), radius: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0 }
       scene.build({
         width: sticky.clientWidth,
         height: sticky.clientHeight,
@@ -221,7 +197,8 @@ export function Stage() {
 
       // The page fills in behind the editor; each line's words show up for real where that
       // line lands; the rest of the page, the heading and the picker come up after
-      browser.style.opacity = String(sstep(T.pageBg[0], T.pageBg[1], p))
+      card.style.opacity = String(sstep(T.pageBg[0], T.pageBg[1], p))
+      work.style.opacity = ''
       lineEls.forEach((el, i) => {
         if (el) el.style.opacity = String(sstep(lineLanded(i), lineLanded(i) + T.land, p))
       })
@@ -233,28 +210,9 @@ export function Stage() {
         el.style.opacity = String(pickerUp)
         el.style.transform = pickerUp < 1 ? `translateY(${((1 - pickerUp) * 12).toFixed(1)}px)` : ''
       }
-      // Phones: back before the page is built, the window is back on its first page
-      if (swipe.matches && p < T.pickerIn[0] && pages.scrollLeft > 0) pages.scrollLeft = 0
 
       // Clickable only once it is all there
       work.style.pointerEvents = p >= T.pickerIn[1] ? '' : 'none'
-
-      // Then the rail slides along the pages, a pause on each: the scroll alone decides
-      // which page is in the window, and the cards follow it. Once the slides are latched,
-      // the window keeps its page whatever the scroll does (pin() moves it)
-      if (railLatched) {
-        rail.style.transform = `translateX(${((-pinned * 100) / PAGE_COUNT).toFixed(3)}%)`
-      } else {
-        const at = railAt(p)
-        rail.style.transform = at > 0 ? `translateX(${((-at * 100) / PAGE_COUNT).toFixed(3)}%)` : ''
-        const page = Math.min(PAGE_COUNT - 1, Math.round(at))
-        // On the way to a clicked card the pages passed on the way don't light their cards
-        if (picked && (page === picked.page || performance.now() - picked.at > 2500)) picked = null
-        if (!picked && page !== shownPage) {
-          shownPage = page
-          workRef.current?.setIndex(page)
-        }
-      }
 
       // On phones the window takes the whole screen once built: the phase line steps aside
       const phaseOut = swipe.matches ? sstep(T.pageRest[0], T.pickerIn[0], p) : 0
@@ -288,13 +246,13 @@ export function Stage() {
       }
       hint.style.opacity = hero.toFixed(3)
       title.style.opacity = hero.toFixed(3)
-      for (const el of [browser, workHead, ...pickers]) el.style.opacity = page.toFixed(3)
+      work.style.opacity = page.toFixed(3)
       work.style.pointerEvents = page > 0.5 ? '' : 'none'
       phase.style.opacity = (Number(phase.style.opacity) * page).toFixed(3)
       sticky.style.setProperty('--light', lerp(lightAt(done), 1, 1 - page).toFixed(3))
     }
 
-    /** Drops the latched scroll (the build's, then the slides' too), keeping the view exactly where it is */
+    /** Drops the latched scroll (the build's), keeping the view exactly where it is */
     const trim = () => {
       if (!latched) return
       const total = fullLength()
@@ -310,29 +268,16 @@ export function Stage() {
       window.scrollBy({ top: -delta, behavior: 'instant' })
     }
 
-    /** While the slides are latched: the window moves to a page, sliding there on its own */
-    const pin = (page: number) => {
-      pinned = page
-      shownPage = page
-      rail.style.transition = 'transform 0.7s cubic-bezier(0.65, 0, 0.35, 1)'
-      show(current)
-    }
-
     const updateLatch = () => {
       if (!latched && current >= T.pickerIn[1]) latched = true
-      // The slides latch on wide screens only: on phones the pages are swiped by hand
-      if (latched && !railLatched && !swipe.matches && current >= slidesDone) {
-        railLatched = true
-        pinned = PAGE_COUNT - 1
-        picked = null
-      }
       if (latched && stage.getBoundingClientRect().top >= -1) {
         // Back at the very top: re-arm, with the build's scroll back in place below the view.
         // The view already shows the hero: jump straight there, rather than letting the
         // smoothing catch up through the build backwards
         latched = false
-        railLatched = false
-        rail.style.transition = ''
+        // The build plays again on Kadolu's card: back to the projects tab, and measure again
+        workRef.current?.reset()
+        rebuild()
         if (trimmed) {
           trimmed = 0
           stage.style.removeProperty('--trim')
@@ -392,6 +337,7 @@ export function Stage() {
       document.fonts.load('300 80px "Geist Variable"'),
       document.fonts.load('700 100px "Inter Variable"'),
       document.fonts.load('400 16px "JetBrains Mono"'),
+      document.fonts.load('800 40px "Nunito Variable"'),
     ])
       .catch(() => undefined)
       .then(() => document.fonts.ready)
@@ -403,23 +349,6 @@ export function Stage() {
         sticky.style.setProperty('--cover', coverProgress().toFixed(3))
         ready = true
       })
-
-    // A card is a shortcut: it scrolls to where the rail shows its page
-    const onPick = (e: Event) => {
-      const page = (e as CustomEvent<number>).detail
-      if (railLatched) {
-        pin(page)
-        return
-      }
-      picked = { page, at: performance.now() }
-      shownPage = page
-      // Where the page shows, in the stage as it is now (trimmed or not)
-      let at = pageAt(page) / scale()
-      if (trimmed && at > heroStretch()) at -= trimmed / fullLength()
-      const top = stage.getBoundingClientRect().top + window.scrollY + at * fullLength()
-      window.scrollTo({ top, behavior: 'smooth' })
-    }
-    work.addEventListener(PICK_EVENT, onPick)
 
     window.addEventListener('scroll', request, { passive: true })
     resizeObserver.observe(sticky)
@@ -436,7 +365,6 @@ export function Stage() {
       stage.style.removeProperty('--trim')
       anchor.style.top = ''
       window.removeEventListener('scroll', request)
-      work.removeEventListener(PICK_EVENT, onPick)
       spotlight.dispose()
       resizeObserver.disconnect()
       import.meta.hot?.off('vite:afterUpdate', rebuild)

@@ -1,11 +1,11 @@
 .stage {
   position: relative;
-  /* 250vh of scroll for the sequence (scene/timeline.ts: 120vh build the first example
-     site, 130vh slide through the other pages), then one more screen where the finished
+  /* 135vh of scroll for the sequence (scene/timeline.ts: SEQUENCE_VH, 120vh build Kadolu's
+     page, then a short hold), then one more screen where the finished
      window stays pinned while the "Chi sono" print slides up over it: the negative margin
      lets that print start one screen early, on top of the pinned view */
   /* --trim: the build's scroll, dropped once it has played (the latch in Stage.tsx) */
-  height: calc(450vh - var(--trim, 0px));
+  height: calc(335vh - var(--trim, 0px));
   margin-bottom: -100vh;
 }
 
@@ -469,7 +469,7 @@
   pointer-events: none;
 }
 
-/* ---------- Work: one browser window, and a picker under it ---------- */
+/* ---------- Work: two tabs, each a row of cards ---------- */
 .work {
   position: absolute;
   z-index: 3;
@@ -479,18 +479,12 @@
   transform: translate(-50%, -50%);
 }
 
-/* The paper cards on the left, the window beside them; one column on phones */
 .work {
-  display: grid;
-  grid-template-columns: minmax(220px, calc(280px * var(--s))) minmax(0, 1fr);
-  grid-template-areas:
-    'head head'
-    'picker browser';
-  gap: 0 18px;
+  display: flex;
+  flex-direction: column;
 }
 
 .work__head {
-  grid-area: head;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -500,95 +494,148 @@
   opacity: 0;
 }
 
-.browser {
-  grid-area: browser;
+/* ---- Kadolu: its home page, in its own warm colours (soft, rounded, centred) ---- */
+.kadolu {
   display: flex;
   flex-direction: column;
-  height: min(calc(680px * var(--s)), 70vh);
-  overflow: hidden;
-  border: 1px solid rgba(201, 143, 78, 0.35);
-  border-radius: 16px;
-  background: #121110;
-  box-shadow:
-    0 60px 140px -50px rgba(255, 150, 50, 0.28),
-    0 30px 80px -30px rgba(0, 0, 0, 0.9);
-  opacity: 0;
-}
-
-.browser__bar {
-  display: flex;
-  flex: none;
   align-items: center;
-  gap: 16px;
-  height: 42px;
-  padding: 0 14px 0 16px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, #181614, #121110);
+  justify-content: center;
+  height: 100%;
+  padding: 4cqh 5cqw;
+  background: #faf6f1;
+  font-family: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+  text-align: center;
+  color: #33291f;
 }
 
-.browser__dots {
-  display: flex;
+.kadolu__logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 64px;
+  font-size: min(8cqw, 12cqh);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+/* The box sits on the baseline as the "o" and hops now and then, as in the app */
+.kadolu__box {
+  width: 0.72em;
+  height: 0.78em;
+  margin: 0 0.02em;
+  transform-origin: 50% 100%;
+  translate: 0 0.06em;
+  animation: kadolu-hop 7s ease-in-out 2s infinite;
+}
+
+@keyframes kadolu-hop {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  89% {
+    transform: translateY(-14%) scale(0.97, 1.04);
+  }
+  92% {
+    transform: scale(1.05, 0.93);
+  }
+  95% {
+    transform: translateY(-4%);
+  }
+}
+
+.kadolu__title {
+  max-width: 15em;
+  margin-top: 3cqh;
+  font-size: 40px;
+  font-size: min(4.2cqw, 7cqh);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.kadolu__text {
+  max-width: 30em;
+  margin-top: 2.4cqh;
+  font-size: 17px;
+  font-size: max(13.5px, min(1.65cqw, 3.2cqh));
+  line-height: 1.5;
+  color: #6f6158;
+}
+
+.kadolu__button {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-}
-
-.browser__dots i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #2a2724;
-}
-
-.browser__url {
-  overflow: hidden;
-  margin-left: 8px;
-  padding: 5px 14px;
+  margin-top: 3.4cqh;
+  padding: 1.8cqh 30px;
   border-radius: 999px;
-  background: #1a1816;
-  font-size: calc(12px * var(--s));
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--muted);
+  background: #b0502a;
+  font-size: 16px;
+  font-size: max(14px, min(1.6cqw, 3cqh));
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  transition: background 0.3s;
 }
 
-.browser__url span {
-  font-size: 0.7em;
-  color: #6fbf73;
+.kadolu__button:hover {
+  background: #8c3c1c;
 }
 
-.browser__badge {
-  flex: none;
-  margin-left: auto;
-  white-space: nowrap;
-  padding: 3px 10px;
-  border: 1px solid rgba(255, 181, 71, 0.4);
-  border-radius: 999px;
-  font-size: calc(12px * var(--s));
-  color: var(--amber);
+.kadolu__button:focus-visible {
+  outline: 2px solid #33291f;
+  outline-offset: 3px;
 }
 
-/* The four pages side by side on a rail, slid by the scroll (Stage.tsx); each page is one
-   window wide, and sizes its type to the window (container units) */
-.browser__view {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+.kadolu__free {
+  margin-top: 1.4cqh;
+  font-size: 13px;
+  color: #6f6158;
 }
 
-.browser__pages {
-  height: 100%;
-  container-type: size;
+.kadolu__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 4.5cqh;
+  list-style: none;
 }
 
-.rail {
+.kadolu__steps li {
   display: flex;
-  width: 400%;
-  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2.4cqh 14px;
+  border: 1px solid #ebe2d8;
+  border-radius: 1.25rem;
+  background: #fff;
 }
 
-.rail__page {
-  flex: 0 0 25%;
-  height: 100%;
-  overflow: hidden;
+.kadolu__emoji {
+  font-size: 24px;
+  font-size: min(2.6cqw, 4.6cqh);
+  line-height: 1.2;
+}
+
+.kadolu__step {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.kadolu__step-text {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #6f6158;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kadolu__box {
+    animation: none;
+  }
 }
 
 /* ---- Folio: its own light page, in its own colours ---- */
@@ -733,70 +780,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-/* ---- This site: its first screen, with the two surprises over it ---- */
-.sitepage {
-  position: relative;
-  height: 100%;
-  background: #0a0a0b;
-}
-
-.sitepage__shot {
-  display: block;
-  width: 100%;
-  height: 100%;
-  /* Whole, never cropped: its black edges are the page's own black */
-  object-fit: contain;
-  object-position: top;
-}
-
-.sitepage__panel {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 16cqh 4cqw 4cqh;
-  background: linear-gradient(180deg, transparent, rgba(10, 10, 11, 0.94) 30%, #0a0a0b 46%);
-}
-
-.sitepage__heading {
-  font-family: var(--display);
-  font-size: calc(22px * var(--s));
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.sitepage__note {
-  margin-left: 8px;
-  font-size: calc(12px * var(--s));
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--muted);
-}
-
-.sitepage__items {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 14px;
-  list-style: none;
-}
-
-.sitepage__name {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.sitepage__name .mono {
-  margin-right: 6px;
-  font-size: 0.8em;
-  color: var(--amber);
-}
-
-.sitepage__text {
-  margin-top: 4px;
-  font-size: calc(14.5px * var(--s));
-  line-height: 1.5;
-  color: var(--muted);
 }
 
 /* ---- Your site: an example page for a local business ---- */
@@ -1082,286 +1065,360 @@
   color: var(--demo-olive);
 }
 
-/* ---- Phones only (see the 960px block below): dots for the swiped pages, and the open
-   page's name, line and link under the window ---- */
-.work__dots,
-.work__info {
+/* The two groups as two tabs, on a line across the whole width */
+/* Under the tabs, each tab's panel: the same height for both, below the heading and tabs */
+.work__panel {
+  display: flex;
+  flex-direction: column;
+  height: min(calc(700px * var(--s)), calc(100vh - 250px));
+}
+
+.work__panel[hidden] {
   display: none;
+}
+
+.work__tabs {
+  display: flex;
+  gap: calc(32px * var(--s));
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
   opacity: 0;
 }
 
-.work__dots button {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  padding: 0;
+.work__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: -1px;
+  padding: 0 2px 12px;
   border: 0;
-  border-radius: 4px;
-  background: var(--line-strong);
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: var(--display);
+  font-size: calc(22px * var(--s));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--muted);
   cursor: pointer;
   transition:
-    width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background 0.3s;
+    color 0.3s,
+    border-color 0.3s;
 }
 
-/* A finger-sized target around each small dot */
-.work__dots button::after {
-  content: '';
-  position: absolute;
-  inset: -12px -8px;
+.work__tab:hover {
+  color: var(--text);
 }
 
-.work__dots button.is-on {
-  width: 24px;
-  background: var(--amber);
+.work__tab.is-on {
+  border-bottom-color: var(--amber);
+  color: var(--text);
 }
 
-.work__dots button:focus-visible {
+.work__tab:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 4px;
+  border-radius: 4px;
 }
 
-/* The same copy as the paper cards (their --ink… become the dark page's colours) */
-.work__info {
-  --ink: var(--text);
-  --ink-soft: #bdb7af;
-  --paper: #17110a;
-  --rust: var(--amber);
+.work__tab-count {
+  font-size: calc(12px * var(--s));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 
-.work__info-item {
-  grid-area: 1 / 1;
-  visibility: hidden;
+.work__tab.is-on .work__tab-count {
+  color: var(--amber);
+}
+
+/* ---- Each tab: a line about it, then a card each, in up to three columns ---- */
+.cards__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  margin-bottom: 14px;
   opacity: 0;
+}
+
+.cards__intro {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: calc(15px * var(--s));
+  line-height: 1.4;
+  color: #bdb7af;
+}
+
+.cards__intro::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6fbf73;
+  transform: translateY(-1px);
+}
+
+.cards__arrows {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.cards__arrows button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: none;
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
   transition:
-    opacity 0.3s ease,
-    visibility 0s 0.3s;
+    border-color 0.3s,
+    color 0.3s,
+    opacity 0.3s;
 }
 
-.work__info-item.is-on {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 0.3s ease;
+.cards__arrows button:hover:not(:disabled) {
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
-.work__info-title {
+.cards__arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cards__arrows button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* --cards (Work.tsx): as many columns as cards, three at most; past that the row slides */
+.cards__track {
+  --cols: min(var(--cards), 3);
+  --gap: calc(20px * var(--s));
+  display: grid;
+  flex: 1;
+  /* Room for a card to lift on hover, which the scrolling row would otherwise cut off */
+  margin-top: -6px;
+  padding-top: 6px;
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  grid-auto-flow: column;
+  gap: var(--gap);
+  min-height: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards__track::-webkit-scrollbar {
+  display: none;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 143, 78, 0.35);
+  border-radius: 16px;
+  background: #121110;
+  scroll-snap-align: start;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+/* A light lift on hover: the card rises a little, its edge warms, its glow shows */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover {
+    border-color: rgba(255, 181, 71, 0.6);
+    box-shadow: 0 18px 40px -22px rgba(255, 150, 50, 0.45);
+    transform: translateY(-4px);
+  }
+}
+
+/* The card the code writes fills in as the code lands (Stage.tsx) */
+.project[data-frame] {
+  opacity: 0;
+}
+
+.project__preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom: 1px solid var(--line);
+  background: #181614;
+}
+
+.project__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2a2724;
+}
+
+.project__url {
+  overflow: hidden;
+  min-width: 0;
+  margin-left: 8px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* The app's page, laid out --vw wide and scaled down by --k to the preview (Work.tsx) */
+.scaled {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scaled__page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--vw, 1100px);
+  height: var(--vh, 700px);
+  container-type: size;
+  transform: scale(var(--k, 0.5));
+  transform-origin: 0 0;
+}
+
+.project__body {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: calc(16px * var(--s)) 20px calc(18px * var(--s));
+}
+
+.project__name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: 4px 12px;
+  width: 100%;
+}
+
+.project__name > :first-child {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: calc(22px * var(--s));
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
-.work__info-index {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--amber);
-}
-
-.work__info-kind {
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+.project__kind {
+  font-size: calc(11px * var(--s));
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.work__info-more {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.work__info .picker__desc {
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.work__info .picker__action {
-  margin-top: 6px;
-  padding: 9px 16px;
-  font-size: 13px;
-}
-
-/* ---- Beside the window: a card of paper per page, the same paper as the About print ---- */
-.picker {
-  --paper: #e4d9c8;
-  --ink: #1c1712;
-  --ink-soft: #5f564d;
-  --rust: #8a480a;
-  grid-area: picker;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  opacity: 0;
-}
-
-.picker__item {
-  position: relative;
-  border-radius: 10px;
-  color: var(--ink);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 -.7 .42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-    radial-gradient(90% 70% at 50% 0%, rgba(255, 244, 222, 0.5), transparent 70%),
-    var(--paper);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 250, 240, 0.6),
-    0 2px 0 rgba(0, 0, 0, 0.25);
-  /* The cards not open lie a little in the shade */
-  filter: brightness(0.62) saturate(0.85);
-  transition:
-    filter 0.35s,
-    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.35s;
-}
-
-.picker__item:hover {
-  filter: brightness(0.8) saturate(0.9);
-}
-
-/* The open card: in full light, nudged toward the window it opens */
-.picker__item.is-active {
-  filter: none;
-  transform: translateX(8px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 250, 240, 0.6),
-    0 2px 0 rgba(0, 0, 0, 0.25),
-    0 24px 50px -24px rgba(0, 0, 0, 0.9);
-}
-
-.picker__tab {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 2px 10px;
-  width: 100%;
-  padding: 14px 16px;
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-}
-
-/* The whole card answers the click */
-.picker__tab::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.picker__tab:focus-visible {
-  outline: none;
-}
-
-.picker__item:has(.picker__tab:focus-visible) {
-  outline: 2px solid var(--amber);
-  outline-offset: 3px;
-}
-
-.picker__index {
-  font-size: calc(12px * var(--s));
-  color: var(--ink-soft);
-}
-
-.picker__item.is-active .picker__index {
-  color: var(--rust);
-}
-
-.picker__title {
-  font-family: var(--display);
-  font-size: calc(19px * var(--s));
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.picker__kind {
-  grid-column: 2;
+/* Free, and ready: in green, where the examples say their slot is open */
+.project__free {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+  padding: 2px 10px;
+  border: 1px solid rgba(111, 191, 115, 0.45);
+  border-radius: 999px;
   font-size: calc(11.5px * var(--s));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
+  color: #8fd493;
 }
 
-/* The open card stretches to the bottom of the window, its link lined up with the window's
-   lower edge: room for a line about the page, and where it leads */
-.picker__item.is-active {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+/* An example's slot, still open: in amber */
+.project__free--slot {
+  border-color: rgba(255, 181, 71, 0.4);
+  color: var(--amber);
 }
 
-.picker__more {
-  display: none;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: -4px;
-  padding: 0 16px 16px;
+.project__desc {
+  font-size: calc(14.5px * var(--s));
+  line-height: 1.5;
+  color: #bdb7af;
 }
 
-.picker__item.is-active .picker__more {
-  display: flex;
+/* An example's line is a sentence, not two short lines: three lines of it at most */
+.project__desc--long {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
 }
 
-.picker__more .picker__action {
-  margin-top: auto;
-}
-
-.picker__desc {
-  font-size: calc(13.5px * var(--s));
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-/* Above the stretched tab, so the link stays a link */
-.picker__action {
-  position: relative;
-  z-index: 1;
+.project__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border: 1px solid rgba(28, 23, 18, 0.3);
+  margin-top: 4px;
+  padding: 9px 18px;
   border-radius: 999px;
-  font-size: calc(12.5px * var(--s));
+  background: var(--amber);
+  font-size: calc(14px * var(--s));
+  font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
-  color: var(--ink);
+  color: #1a1206;
+  transition: background 0.3s;
+}
+
+/* The arrow as decoration, outside the text the code writes */
+.project__link::after {
+  content: '↗';
+  margin-left: 8px;
+}
+
+/* An example's link asks for its slot, on this page: quieter, and an arrow that stays here */
+.project__link--ask {
+  border: 1px solid var(--line-strong);
+  background: none;
+  font-weight: 500;
+  color: var(--text);
   transition:
     border-color 0.3s,
-    background 0.3s,
     color 0.3s;
 }
 
-.picker__action:hover {
-  border-color: var(--ink);
-  background: rgba(28, 23, 18, 0.06);
+.project__link--ask::after {
+  content: '→';
 }
 
-.picker__action--primary {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+.project__link--ask:hover {
+  border-color: var(--amber);
+  background: none;
+  color: var(--amber);
 }
 
-.picker__action--primary:hover {
-  background: var(--rust);
-  border-color: var(--rust);
-  color: #fff5ea;
+.project__link:hover {
+  background: #ffc76e;
 }
 
-.picker__action:focus-visible {
-  outline: 2px solid var(--rust);
+.project__link:focus-visible {
+  outline: 2px solid var(--amber);
   outline-offset: 3px;
 }
 
@@ -1410,24 +1467,15 @@
   padding: 40px 0 160px;
 }
 
-.stage--static .work[data-index='1'] .rail {
-  transform: translateX(-25%);
-}
-
-.stage--static .work[data-index='2'] .rail {
-  transform: translateX(-50%);
-}
-
-.stage--static .work[data-index='3'] .rail {
-  transform: translateX(-75%);
-}
-
 .stage--static .work__head,
-.stage--static .browser,
-.stage--static .picker,
-.stage--static .work__dots,
-.stage--static .work__info {
+.stage--static .work__tabs,
+.stage--static .cards__head,
+.stage--static .project[data-frame] {
   opacity: 1;
+}
+
+.stage--static .work__panel {
+  height: min(700px, 80vh);
 }
 
 /* ---------- Tablets and phones ---------- */
@@ -1438,8 +1486,7 @@
     height: calc(320vh - var(--trim, 0px));
   }
 
-  /* The window fills the screen between the nav and the phase line; its pages are swiped by
-     hand, with dots and the open page's line under it (Work.tsx). No cards */
+  /* The work fills the screen between the nav and the bottom edge */
   .stage:not(.stage--static) .work {
     top: 76px;
     bottom: 16px;
@@ -1458,63 +1505,73 @@
     margin-bottom: 10px;
   }
 
-  .browser {
+  
+
+  
+
+  
+
+  .work__tabs {
+    gap: 22px;
+    margin-bottom: 12px;
+  }
+
+  .work__tab {
+    padding-bottom: 10px;
+    font-size: 17px;
+  }
+
+  /* Each panel fills what the tabs leave */
+  .stage:not(.stage--static) .work__panel {
     flex: 1;
-    min-height: 0;
     height: auto;
+    min-height: 0;
   }
 
-  .stage--static .browser {
-    flex: none;
-    height: 72vh;
-  }
+  
 
-  .browser__dots {
-    display: none;
-  }
+  
 
-  .browser__bar {
-    height: 38px;
-    padding: 0 10px;
-  }
+  
 
-  .browser__url {
-    margin-left: 0;
-  }
+  
 
-  .picker {
-    display: none;
-  }
-
-  .browser__pages {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .browser__pages::-webkit-scrollbar {
-    display: none;
-  }
-
-  .rail__page {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  .work__dots {
-    display: flex;
-    justify-content: center;
+  /* My projects: one card at a time, the next one peeking in, swiped or moved by the arrows */
+  .cards__track {
+    grid-auto-columns: 86%;
     gap: 12px;
-    padding: 14px 0 6px;
   }
 
-  .work__info {
-    display: grid;
+  .cards__intro {
+    font-size: 14px;
   }
 
-  /* Folio's window already shows what it does: under it, why it exists and that it's free */
-  .work__info .picker__desc.picker__what {
+  .project__body {
+    gap: 8px;
+    padding: 14px 16px 16px;
+  }
+
+  .project__desc {
+    font-size: 14px;
+  }
+
+  .kadolu {
+    padding: 4cqh 20px;
+  }
+
+  .kadolu__logo {
+    font-size: max(40px, min(15cqw, 10cqh));
+  }
+
+  .kadolu__title {
+    font-size: max(22px, min(8cqw, 6cqh));
+  }
+
+  .kadolu__text {
+    font-size: 15px;
+  }
+
+  .kadolu__steps {
     display: none;
   }
 
@@ -1559,23 +1616,6 @@
     justify-self: start;
   }
 
-  .sitepage__items {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .sitepage__panel {
-    padding: 10cqh 20px 20px;
-  }
-
-  .sitepage__heading {
-    font-size: 18px;
-  }
-
-  .sitepage__text {
-    font-size: 13.5px;
-  }
-
   .demo__links,
   .carp__links {
     display: none;
@@ -1603,7 +1643,6 @@
   .carp__thumbs {
     display: none;
   }
-
 
   .folio__brand {
     font-size: 16px;
@@ -1646,13 +1685,10 @@
     -webkit-box-orient: vertical;
   }
 
-  .browser__badge {
-    padding: 2px 8px;
-    font-size: 11px;
-  }
+  
 }
 
-/* Phones: each page in the window laid out the way a phone would show it */
+/* Phones: each page in its card laid out the way a phone would show it */
 @media (max-width: 600px) {
   /* Folio: the badge gives the shelf its room; the shelf lines up with the title, and the
      upload button is a phone-sized one */
@@ -1679,39 +1715,13 @@
     font-size: 13.5px;
   }
 
-  /* Under the window the link would repeat the page's own orange button */
-  .work__info-item .picker__action[target='_blank'] {
-    display: none;
-  }
-
-  /* This site: its first screen on top, whole, and the two surprises under it, not over it */
-  .sitepage {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sitepage__shot {
-    flex: none;
-    height: auto;
-    aspect-ratio: 1200 / 630;
-  }
-
-  .sitepage__panel {
-    position: static;
-    flex: 1;
-    padding: 16px 20px 20px;
-    background: #0a0a0b;
-  }
-
-  /* The surprises only work on a computer: on a phone, just their names */
-  .sitepage__text {
-    display: none;
-  }
 }
 
 /* A short window (small phones, or Safari's bars showing): each page keeps its title, its
    picture and its main button, and lets the smaller lines go */
 @container (max-height: 380px) {
+  .kadolu__text,
+  .kadolu__free,
   .demo__kicker,
   .demo__lead,
   .demo__button:not(.demo__button--primary),
@@ -1743,21 +1753,7 @@
     margin-bottom: 6px;
   }
 
-  .work__info .picker__desc {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    font-size: 14px;
-  }
-
-  .work__info-title {
-    font-size: 20px;
-  }
-
-  .work__dots {
-    padding: 10px 0 4px;
-  }
+  
 
   /* Room for Folio's shelf: the badge and the bistro's opening hours step aside */
   .stage:not(.stage--static) .folio__badge,
@@ -1767,13 +1763,5 @@
 
   .stage:not(.stage--static) .folio__title {
     margin-top: 0;
-  }
-}
-
-/* Short laptop screens: the open card keeps to its first line, so the column still ends
-   with the window */
-@media (min-width: 961px) and (max-height: 700px) {
-  .picker__story {
-    display: none;
   }
 }

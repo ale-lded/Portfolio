@@ -9,8 +9,14 @@ const pages = {
   en: { html: 'en/index.html', path: '/en/' },
   it: { html: 'it/index.html', path: '/it/' },
 }
-/** For a language the site doesn't speak, search engines offer the home: the French page */
-const fallback = pages.fr.path
+/** The pizza training, its own page in the same three languages (TRAINING_PATHS in src/lib/lang.ts) */
+const trainingPages = {
+  fr: { html: 'formation-pizza/index.html', path: '/formation-pizza/' },
+  en: { html: 'en/pizza-training/index.html', path: '/en/pizza-training/' },
+  it: { html: 'it/formazione-pizza/index.html', path: '/it/formazione-pizza/' },
+}
+/** Each page and its translations: they announce one another to search engines */
+const groups = [pages, trainingPages]
 /** The mentions légales: French only, so no translations to announce */
 const legalPath = '/mentions-legales/'
 
@@ -26,13 +32,15 @@ function languageLinks(): Plugin {
     name: 'language-links',
     transformIndexHtml(html, ctx) {
       if (!site) return html
-      const own = Object.values(pages).find((p) => resolve(ctx.filename) === resolve(__dirname, p.html))
-      // Only the three language pages are translations of each other
-      if (!own) return html
+      const group = groups.find((g) => Object.values(g).some((p) => resolve(ctx.filename) === resolve(__dirname, p.html)))
+      // Only a page's three languages are translations of each other (not the legal page, nor the 404)
+      if (!group) return html
+      const own = Object.values(group).find((p) => resolve(ctx.filename) === resolve(__dirname, p.html))!
       const tags = [
         `<link rel="canonical" href="${site}${own.path}" />`,
-        ...Object.entries(pages).map(([lang, p]) => `<link rel="alternate" hreflang="${lang}" href="${site}${p.path}" />`),
-        `<link rel="alternate" hreflang="x-default" href="${site}${fallback}" />`,
+        ...Object.entries(group).map(([lang, p]) => `<link rel="alternate" hreflang="${lang}" href="${site}${p.path}" />`),
+        // For a language the site doesn't speak, search engines offer the French page
+        `<link rel="alternate" hreflang="x-default" href="${site}${group.fr.path}" />`,
       ]
         .filter(Boolean)
         .join('\n    ')
@@ -68,8 +76,8 @@ function hiddenPreview(): Plugin {
 }
 
 /**
- * robots.txt, and for the real site a sitemap.xml: the three language pages, each with its
- * translations, and the mentions légales, all dated with the build. It needs the site's
+ * robots.txt, and for the real site a sitemap.xml: the home and the training page in their
+ * three languages, each with its translations, and the mentions légales, all dated with the build. It needs the site's
  * address (SITE_URL), and a hidden preview gets none, so it never points crawlers at pages
  * that ask not to be indexed. The 404 page is not a page to list.
  */
@@ -83,15 +91,15 @@ function crawlerFiles(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
       if (!listed) return
       const today = new Date().toISOString().slice(0, 10)
-      const alternates = [
-        ...Object.entries(pages).map(([lang, p]) => [lang, p.path]),
-        ['x-default', fallback],
-      ]
-        .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}" />`)
-        .join('\n')
+      const alternatesOf = (group: typeof pages) =>
+        [...Object.entries(group).map(([lang, p]) => [lang, p.path]), ['x-default', group.fr.path]]
+          .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}" />`)
+          .join('\n')
       const urls = [
-        ...Object.values(pages).map(
-          (p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`,
+        ...groups.flatMap((group) =>
+          Object.values(group).map(
+            (p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternatesOf(group)}\n  </url>`,
+          ),
         ),
         `  <url>\n    <loc>${site}${legalPath}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
       ].join('\n')
@@ -115,6 +123,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         ...Object.fromEntries(Object.entries(pages).map(([lang, p]) => [lang, resolve(__dirname, p.html)])),
+        ...Object.fromEntries(Object.entries(trainingPages).map(([lang, p]) => [`training-${lang}`, resolve(__dirname, p.html)])),
         // French only: the version French law asks for, linked from every page's footer
         legal: resolve(__dirname, 'mentions-legales/index.html'),
         // The page for an address that doesn't exist. Cloudflare Pages serves dist/404.html

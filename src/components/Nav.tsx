@@ -28,8 +28,9 @@ function Logo({ tone }: { tone: 'sombre' | 'clair' }) {
   )
 }
 
-/** Top bar: the logo on the left; the section links and the language dial on the right. */
-export function Nav() {
+/** Top bar: the logo on the left; the section links (the home's, unless a page passes its own)
+ *  and the language dial on the right. */
+export function Nav({ links = nav.links, label = nav.label }: { links?: readonly { label: string; href: string }[]; label?: string }) {
   const ref = useRef<HTMLElement>(null)
 
   // Over the ivory "Chi sono" sheet the bar turns light: watch a thin band at the top
@@ -47,14 +48,14 @@ export function Nav() {
   }, [])
 
   return (
-    <nav ref={ref} className="nav" aria-label={nav.label}>
+    <nav ref={ref} className="nav" aria-label={label}>
       <a className="nav__brand" href={home}>
         <Logo tone="sombre" />
         <Logo tone="clair" />
       </a>
       <div className="nav__end">
         <ul className="nav__links">
-          {nav.links.map((item) => (
+          {links.map((item) => (
             <li key={item.href}>
               <a href={item.href}>{item.label}</a>
             </li>

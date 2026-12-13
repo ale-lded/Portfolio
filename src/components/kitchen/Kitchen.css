@@ -145,15 +145,27 @@
   width: min(40vw, 680px);
 }
 
+/* Two voices: what I do, big and heavy in white, then for whom, finer and in amber */
 .kitchen__title {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(44px, 5.4vw, 108px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  color: var(--text);
+  font-weight: 300;
+  font-size: clamp(30px, 3.5vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--amber);
   text-wrap: balance;
+}
+
+.kitchen__title-main {
+  display: block;
+  margin-bottom: 0.12em;
+  font-size: 2.1em;
+  font-weight: 560;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  /* A warm, softened white: the full one glared against the dark */
+  color: #ddd5ca;
 }
 
 .kitchen__sub {
@@ -297,7 +309,7 @@
   }
 
   .kitchen__title {
-    font-size: clamp(38px, 10.6vw, 68px);
+    font-size: clamp(24px, 6.6vw, 40px);
   }
 
   .kitchen__sub {

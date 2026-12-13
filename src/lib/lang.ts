@@ -11,6 +11,19 @@ export const LANGS = [
 
 export type Lang = (typeof LANGS)[number]['code']
 
+/**
+ * The site's pages, each in the three languages: the home (above, LANGS[].path) and the
+ * pizza training. The page's <html data-page> says which one this is, so the language dial
+ * opens the same page in the other language.
+ */
+export const TRAINING_PATHS: Record<Lang, string> = {
+  fr: '/formation-pizza/',
+  en: '/en/pizza-training/',
+  it: '/it/formazione-pizza/',
+}
+
+export type Page = 'home' | 'training'
+
 const KEY = 'lang'
 /** Where the visitor was on the page they left, so the new language opens at the same spot */
 const SCROLL_KEY = 'lang-scroll'
@@ -21,6 +34,8 @@ const byCode = (code: Lang) => LANGS.find((l) => l.code === code)!
 declare global {
   /** Set by scripts/prerender.mjs while it writes each language's page at build time */
   var __PRERENDER_LANG__: string | undefined
+  /** And which page it is writing: see Page */
+  var __PRERENDER_PAGE__: string | undefined
 }
 
 /** The language of this page, as its HTML declares it (or as the build is writing it) */
@@ -28,6 +43,18 @@ export const pageLang: Lang = (() => {
   const lang = typeof document === 'undefined' ? globalThis.__PRERENDER_LANG__ : document.documentElement.lang
   return isLang(lang) ? lang : 'en'
 })()
+
+/** Which page this is, as its HTML declares it (data-page), or as the build is writing it */
+export const page: Page = (() => {
+  const value = typeof document === 'undefined' ? globalThis.__PRERENDER_PAGE__ : document.documentElement.dataset.page
+  return value === 'training' ? 'training' : 'home'
+})()
+
+/** The home page in a language */
+export const homePath = (lang: Lang) => byCode(lang).path
+
+/** This same page in another language */
+const pathFor = (lang: Lang) => (page === 'training' ? TRAINING_PATHS[lang] : homePath(lang))
 
 function saved(): Lang | null {
   try {
@@ -46,7 +73,7 @@ export function goToLang(lang: Lang) {
   } catch {
     // Not remembered, but the switch still works
   }
-  window.location.assign(byCode(lang).path + window.location.hash)
+  window.location.assign(pathFor(lang) + window.location.hash)
 }
 
 /**
@@ -61,10 +88,12 @@ export function settleLang(): boolean {
   const asked = params.get('lang')
   let target: Lang | null = isLang(asked) ? asked : null
 
-  if (!target && pageLang === 'fr') target = saved()
+  // Only the French home sends a returning visitor to their language: a link to another
+  // page was followed on purpose
+  if (!target && pageLang === 'fr' && page === 'home') target = saved()
 
   if (target && target !== pageLang) {
-    window.location.replace(byCode(target).path + window.location.hash)
+    window.location.replace(pathFor(target) + window.location.hash)
     return false
   }
   return true

@@ -1,28 +1,28 @@
 import { contact, person, terminal } from '../content'
-import { BUSINESS } from '../lib/business'
+import { whatsappFor } from '../lib/whatsapp'
 import { scrollToTop } from '../lib/scroll'
 import { openTerminal } from '../lib/terminal'
 import { Bug } from './backstage/Bug'
 import './sections.css'
 
 /** The email that opens from the button, already addressed and with a short form to fill in */
-const mailto = `mailto:${contact.email}?${new URLSearchParams({ subject: contact.subject, body: contact.body })
-  .toString()
-  .replace(/\+/g, '%20')}`
+const mailtoFor = (subject: string, body: string) =>
+  `mailto:${contact.email}?${new URLSearchParams({ subject, body }).toString().replace(/\+/g, '%20')}`
 
-/** The WhatsApp number (src/lib/business.ts), digits only as wa.me wants it.
- *  It is never written out on the page, only used in the link. */
-const WHATSAPP = BUSINESS.phone.replace(/\D/g, '')
 
-/** The WhatsApp chat, opening with a first message in the page's language */
-const whatsapp = WHATSAPP && `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(contact.whatsapp.message)}`
+/** What another page (the training) says in place of the home's words about a website */
+type ContactWords = { label: string; heading: string; subject: string; body: string; message: string }
 
-export function Contact() {
+/** The contact section and the footer. The home's words by default; another page passes its own. */
+export function Contact({ words }: { words?: ContactWords }) {
+  const heading = words?.heading ?? contact.heading
+  const mailto = mailtoFor(words?.subject ?? contact.subject, words?.body ?? contact.body)
+  const whatsapp = whatsappFor(words?.message ?? contact.whatsapp.message)
   return (
     <>
       <section id="contact" className="section contact">
-        <p className="section__label mono">{contact.label}</p>
-        <h2 className="contact__heading">{contact.heading}</h2>
+        <p className="section__label mono">{words?.label ?? contact.label}</p>
+        <h2 className="contact__heading">{heading}</h2>
         <div className="contact__actions">
           <a className="contact__cta" href={mailto}>
             {contact.cta} <span aria-hidden="true">→</span>

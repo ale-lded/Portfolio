@@ -1,5 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
+import { TrainingPage } from './components/training/TrainingPage'
 export { structuredData } from './lib/structuredData'
 
 /**
@@ -8,5 +9,5 @@ export { structuredData } from './lib/structuredData'
  * assistants that don't run JavaScript. In the browser, main.tsx draws the app again over it.
  */
 export function render() {
-  return renderToString(<App />)
+  return renderToString(globalThis.__PRERENDER_PAGE__ === 'training' ? <TrainingPage /> : <App />)
 }

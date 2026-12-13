@@ -3,6 +3,7 @@ import { contact, kitchen } from '../../content'
 import { BUSINESS } from '../../lib/business'
 import { clamp, easeOutCubic, lerp, sstep } from '../../lib/math'
 import { useReducedMotion } from '../../lib/useReducedMotion'
+import { Emphasis } from '../Emphasis'
 import './Kitchen.css'
 
 /** The WhatsApp chat, opening with a first message in the page's language */
@@ -211,7 +212,9 @@ export function Kitchen() {
         </div>
 
         <header className="kitchen__copy">
-          <h1 className="kitchen__title">{kitchen.title}</h1>
+          <h1 className="kitchen__title">
+            <Emphasis text={kitchen.title} className="kitchen__title-main" />
+          </h1>
           <p className="kitchen__sub">{kitchen.sub}</p>
           <div className="kitchen__actions">
             <a className="kitchen__button kitchen__button--primary" href="#services">

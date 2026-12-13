@@ -1,6 +1,7 @@
 /**
  * Runs after `vite build` (see the build script in package.json): writes the page's real
- * content into dist/index.html (French), dist/en/index.html and dist/it/index.html, so search
+ * content into dist/index.html (French), dist/en/index.html, dist/it/index.html and the
+ * training page in the same three languages (dist/formation-pizza/ …), so search
  * engines and AI assistants that don't run JavaScript read the whole site, not an empty
  * <div id="root">. Visitors see no difference: the app draws itself again over it.
  * With SITE_URL set it also adds the page's structured data (src/lib/structuredData.ts).
@@ -18,9 +19,12 @@ import { build } from 'vite'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const out = resolve(root, 'dist-ssr')
 const pages = [
-  { lang: 'fr', html: 'dist/index.html' },
-  { lang: 'en', html: 'dist/en/index.html' },
-  { lang: 'it', html: 'dist/it/index.html' },
+  { lang: 'fr', page: 'home', html: 'dist/index.html' },
+  { lang: 'en', page: 'home', html: 'dist/en/index.html' },
+  { lang: 'it', page: 'home', html: 'dist/it/index.html' },
+  { lang: 'fr', page: 'training', html: 'dist/formation-pizza/index.html' },
+  { lang: 'en', page: 'training', html: 'dist/en/pizza-training/index.html' },
+  { lang: 'it', page: 'training', html: 'dist/it/formazione-pizza/index.html' },
 ]
 const EMPTY = '<div id="root"></div>'
 const site = process.env.SITE_URL?.replace(/\/$/, '')
@@ -47,9 +51,10 @@ await build({
 
 const entry = pathToFileURL(resolve(out, 'entry-server.js')).href
 try {
-  for (const { lang, html } of pages) {
+  for (const { lang, page: kind, html } of pages) {
     globalThis.__PRERENDER_LANG__ = lang
-    const { render, structuredData } = await import(`${entry}?lang=${lang}`)
+    globalThis.__PRERENDER_PAGE__ = kind
+    const { render, structuredData } = await import(`${entry}?lang=${lang}&page=${kind}`)
     const file = resolve(root, html)
     let page = await readFile(file, 'utf8')
     if (!page.includes(EMPTY)) throw new Error(`${html}: no empty ${EMPTY} to fill`)
@@ -64,5 +69,6 @@ try {
   }
 } finally {
   delete globalThis.__PRERENDER_LANG__
+  delete globalThis.__PRERENDER_PAGE__
   await rm(out, { recursive: true, force: true })
 }

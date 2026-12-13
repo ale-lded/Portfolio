@@ -1,4 +1,4 @@
-import { contact, person, services } from '../content'
+import { contact, person, services, training } from '../content'
 import { BUSINESS } from './business'
 import { LANGS, pageLang } from './lang'
 
@@ -42,10 +42,10 @@ export function structuredData(site: string, description: string) {
         sameAs: [BUSINESS.github],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: services.heading,
-          itemListElement: services.items.map((item) => ({
+          name: services.heading.replace(/\*\*/g, ''),
+          itemListElement: [...services.items, ...training.formulas.items].map((item) => ({
             '@type': 'Offer',
-            // The fixed price on the card, as a figure: "1 100 €" → 1100
+            // The fixed price on the card, as a figure: "1 490 €" → 1490
             priceSpecification: {
               '@type': 'PriceSpecification',
               price: Number(item.price.replace(/\D/g, '')),

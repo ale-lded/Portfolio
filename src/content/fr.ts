@@ -151,7 +151,7 @@ export const fr: Content = {
 
   about: {
     label: '02 — Qui suis-je',
-    heading: 'J’ai tenu un restaurant pendant 6 ans. Je sais ce que vous vivez.',
+    heading: 'J’ai tenu un restaurant pendant 6 ans. Aujourd’hui, je mets le vôtre en valeur.',
     stats: [
       { value: '12', label: 'ans devant le four' },
       { value: '6', label: 'ans patron de mon restaurant' },

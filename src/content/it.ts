@@ -150,7 +150,7 @@ export const it: Content = {
 
   about: {
     label: '02 — Chi sono',
-    heading: 'Ho gestito un ristorante per 6 anni. So cosa vivi ogni giorno.',
+    heading: 'Ho gestito un ristorante per 6 anni. Oggi valorizzo il tuo.',
     stats: [
       { value: '12', label: 'anni davanti al forno' },
       { value: '6', label: 'anni titolare del mio ristorante' },

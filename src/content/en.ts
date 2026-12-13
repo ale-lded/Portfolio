@@ -174,7 +174,7 @@ export const work = {
 
 export const about = {
   label: '02 — About',
-  heading: 'I ran a restaurant for 6 years. I know what your days are like.',
+  heading: 'I ran a restaurant for 6 years. Now I help yours shine.',
   /** The ride in numbers: each value decodes out of binary when the strip comes into view */
   stats: [
     { value: '12', label: 'years at the oven' },

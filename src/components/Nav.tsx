@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { nav } from '../content'
-import { LANGS, pageLang } from '../lib/lang'
+import { LANGS, pageLang, siteHref } from '../lib/lang'
 import { LangDial } from './LangDial'
 import './Nav.css'
 
 /** The home page in this page's language: where the logo leads */
-const home = LANGS.find((l) => l.code === pageLang)!.path
+const home = siteHref(LANGS.find((l) => l.code === pageLang)!.path)
 
 /**
  * The logo, in the bar's two colours: "sombre" on the dark bar, "clair" over the paper

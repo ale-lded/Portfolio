@@ -1,4 +1,5 @@
 import { contact, person, terminal } from '../content'
+import { siteHref } from '../lib/lang'
 import { whatsappFor } from '../lib/whatsapp'
 import { scrollToTop } from '../lib/scroll'
 import { openTerminal } from '../lib/terminal'
@@ -59,7 +60,7 @@ export function Contact({ words }: { words?: ContactWords }) {
               {link.label} ↗
             </a>
           ))}
-          <a href="/mentions-legales/">{contact.legal}</a>
+          <a href={siteHref('/mentions-legales/')}>{contact.legal}</a>
           <a
             href="#top"
             onClick={(e) => {

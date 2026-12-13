@@ -2,21 +2,30 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
+/** A page's HTML file, and the address it has online (from the group's origin, below) */
+type Page = { html: string; url: string }
+type Group = { origin: (site: string) => string; pages: Record<'fr' | 'en' | 'it', Page> }
+
 /** One page per language: index.html is French, the home of a business in France; en/ and
  *  it/ the translations (src/lib/lang.ts) */
 const pages = {
-  fr: { html: 'index.html', path: '/' },
-  en: { html: 'en/index.html', path: '/en/' },
-  it: { html: 'it/index.html', path: '/it/' },
+  fr: { html: 'index.html', url: '/' },
+  en: { html: 'en/index.html', url: '/en/' },
+  it: { html: 'it/index.html', url: '/it/' },
 }
-/** The pizza training, its own page in the same three languages (TRAINING_PATHS in src/lib/lang.ts) */
+/** The pizza training, its own page in the same three languages (TRAINING_PATHS in
+ *  src/lib/lang.ts). Built at formation-pizza/ …, online on its own subdomain at /, /en/,
+ *  /it/ (functions/_middleware.js) */
 const trainingPages = {
-  fr: { html: 'formation-pizza/index.html', path: '/formation-pizza/' },
-  en: { html: 'en/pizza-training/index.html', path: '/en/pizza-training/' },
-  it: { html: 'it/formazione-pizza/index.html', path: '/it/formazione-pizza/' },
+  fr: { html: 'formation-pizza/index.html', url: '/' },
+  en: { html: 'en/pizza-training/index.html', url: '/en/' },
+  it: { html: 'it/formazione-pizza/index.html', url: '/it/' },
 }
 /** Each page and its translations: they announce one another to search engines */
-const groups = [pages, trainingPages]
+const groups: Group[] = [
+  { origin: (site) => site, pages },
+  { origin: (site) => site.replace('://', '://formation.'), pages: trainingPages },
+]
 /** The mentions légales: French only, so no translations to announce */
 const legalPath = '/mentions-legales/'
 
@@ -32,15 +41,17 @@ function languageLinks(): Plugin {
     name: 'language-links',
     transformIndexHtml(html, ctx) {
       if (!site) return html
-      const group = groups.find((g) => Object.values(g).some((p) => resolve(ctx.filename) === resolve(__dirname, p.html)))
+      const isThis = (p: Page) => resolve(ctx.filename) === resolve(__dirname, p.html)
+      const group = groups.find((g) => Object.values(g.pages).some(isThis))
       // Only a page's three languages are translations of each other (not the legal page, nor the 404)
       if (!group) return html
-      const own = Object.values(group).find((p) => resolve(ctx.filename) === resolve(__dirname, p.html))!
+      const origin = group.origin(site)
+      const own = Object.values(group.pages).find(isThis)!
       const tags = [
-        `<link rel="canonical" href="${site}${own.path}" />`,
-        ...Object.entries(group).map(([lang, p]) => `<link rel="alternate" hreflang="${lang}" href="${site}${p.path}" />`),
+        `<link rel="canonical" href="${origin}${own.url}" />`,
+        ...Object.entries(group.pages).map(([lang, p]) => `<link rel="alternate" hreflang="${lang}" href="${origin}${p.url}" />`),
         // For a language the site doesn't speak, search engines offer the French page
-        `<link rel="alternate" hreflang="x-default" href="${site}${group.fr.path}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${origin}${group.pages.fr.url}" />`,
       ]
         .filter(Boolean)
         .join('\n    ')
@@ -91,16 +102,19 @@ function crawlerFiles(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
       if (!listed) return
       const today = new Date().toISOString().slice(0, 10)
-      const alternatesOf = (group: typeof pages) =>
-        [...Object.entries(group).map(([lang, p]) => [lang, p.path]), ['x-default', group.fr.path]]
-          .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}" />`)
+      // The training's addresses are on its subdomain: robots.txt, served there too (same
+      // deployment), names this sitemap, which is what lets it list them
+      const alternatesOf = (group: Group, origin: string) =>
+        [...Object.entries(group.pages).map(([lang, p]) => [lang, p.url]), ['x-default', group.pages.fr.url]]
+          .map(([lang, url]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${origin}${url}" />`)
           .join('\n')
       const urls = [
-        ...groups.flatMap((group) =>
-          Object.values(group).map(
-            (p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternatesOf(group)}\n  </url>`,
-          ),
-        ),
+        ...groups.flatMap((group) => {
+          const origin = group.origin(site!)
+          return Object.values(group.pages).map(
+            (p) => `  <url>\n    <loc>${origin}${p.url}</loc>\n    <lastmod>${today}</lastmod>\n${alternatesOf(group, origin)}\n  </url>`,
+          )
+        }),
         `  <url>\n    <loc>${site}${legalPath}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`,
       ].join('\n')
       this.emitFile({

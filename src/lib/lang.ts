@@ -24,6 +24,20 @@ export const TRAINING_PATHS: Record<Lang, string> = {
 
 export type Page = 'home' | 'training'
 
+/**
+ * Online, the training lives on its own subdomain, at short addresses (functions/_middleware.js
+ * serves the pages above there, and sends the old addresses on alessiomura.fr to it).
+ * Locally and on the branch previews it keeps the paths above.
+ */
+export const TRAINING_HOST = 'formation.alessiomura.fr'
+export const MAIN_ORIGIN = 'https://alessiomura.fr'
+export const TRAINING_SHORT: Record<Lang, string> = { fr: '/', en: '/en/', it: '/it/' }
+
+/** Where this runs: in the browser, the address bar; at build time (prerender), the real site */
+const host = () => (typeof window === 'undefined' ? null : window.location.host)
+const onTrainingHost = () => host() === TRAINING_HOST
+const onMainHost = () => host() === 'alessiomura.fr' || host() === 'www.alessiomura.fr'
+
 const KEY = 'lang'
 /** Where the visitor was on the page they left, so the new language opens at the same spot */
 const SCROLL_KEY = 'lang-scroll'
@@ -53,8 +67,22 @@ export const page: Page = (() => {
 /** The home page in a language */
 export const homePath = (lang: Lang) => byCode(lang).path
 
+/** The training page in a language, as a link from wherever the visitor is */
+export const trainingHref = (lang: Lang) => {
+  if (onTrainingHost()) return TRAINING_SHORT[lang]
+  if (onMainHost() || host() === null) return `https://${TRAINING_HOST}${TRAINING_SHORT[lang]}`
+  return TRAINING_PATHS[lang]
+}
+
+/** A page of the main site (the home, the mentions légales…), as a link from wherever the
+ *  visitor is: from the training's subdomain it must name alessiomura.fr */
+export const siteHref = (path: string) => {
+  const away = host() === null ? page === 'training' : onTrainingHost()
+  return away ? MAIN_ORIGIN + path : path
+}
+
 /** This same page in another language */
-const pathFor = (lang: Lang) => (page === 'training' ? TRAINING_PATHS[lang] : homePath(lang))
+const pathFor = (lang: Lang) => (page === 'training' ? trainingHref(lang) : homePath(lang))
 
 function saved(): Lang | null {
   try {

@@ -1,4 +1,5 @@
 import { services, type Service } from '../content'
+import { pageLang, trainingHref } from '../lib/lang'
 import { useFlip } from '../lib/useFlip'
 import { Emphasis } from './Emphasis'
 import './sections.css'
@@ -37,7 +38,7 @@ export function Services() {
         </p>
       </div>
 
-      <a className="services__training" href={training.cta.href}>
+      <a className="services__training" href={trainingHref(pageLang)}>
         <img
           className="services__training-photo"
           src="/formation/oven-760.jpg"

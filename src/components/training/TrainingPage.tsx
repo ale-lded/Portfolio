@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { training } from '../../content'
+import { siteHref } from '../../lib/lang'
 import { whatsappFor } from '../../lib/whatsapp'
 import { Contact } from '../Contact'
 import { Emphasis } from '../Emphasis'
@@ -615,7 +616,7 @@ function WebCard() {
   const { web } = training
   return (
     <div className="tr-section tr-webwrap">
-      <a className="tr-web" href={web.cta.href} data-reveal>
+      <a className="tr-web" href={siteHref(web.cta.href)} data-reveal>
         <img className="tr-web__photo" src="/hero/plate-risotto.jpg" width={992} height={1000} alt="" loading="lazy" />
         <span className="tr-web__body">
           <span className="tr-eyebrow mono">{web.label}</span>

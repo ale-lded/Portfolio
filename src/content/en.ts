@@ -303,7 +303,7 @@ export const services = {
     label: 'Also',
     heading: 'Pizza & wood-fired oven training',
     text: 'Twelve years at the oven, six of them running my own restaurant. I come to your kitchen and teach you the trade, on your own oven.',
-    cta: { label: 'See the training', href: '/en/pizza-training/' },
+    cta: { label: 'See the training' },
     photoAlt: 'Alessio at his wood-fired oven in a leather cap, the peel in his hands and the fire burning.',
   },
 }

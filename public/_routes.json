@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index.html",
+    "/en",
+    "/en/",
+    "/en/index.html",
+    "/it",
+    "/it/",
+    "/it/index.html",
+    "/formation-pizza",
+    "/formation-pizza/*",
+    "/en/pizza-training",
+    "/en/pizza-training/*",
+    "/it/formazione-pizza",
+    "/it/formazione-pizza/*"
+  ],
+  "exclude": []
+}

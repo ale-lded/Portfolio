@@ -244,7 +244,7 @@ export const it: Content = {
       label: 'E inoltre',
       heading: 'Formazione pizza e forno a legna',
       text: 'Dodici anni davanti al forno, sei da titolare del mio ristorante. Vengo nella tua cucina e ti insegno il mestiere, sul tuo forno.',
-      cta: { label: 'Vedi la formazione', href: '/it/formazione-pizza/' },
+      cta: { label: 'Vedi la formazione' },
       photoAlt: 'Alessio davanti al suo forno a legna, coppola di pelle, la pala in mano e il fuoco acceso.',
     },
   },

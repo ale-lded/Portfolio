@@ -244,7 +244,7 @@ export const fr: Content = {
       label: 'Et aussi',
       heading: 'Formation pizza & four à bois',
       text: 'Douze ans devant le four, dont six comme patron de mon restaurant. Je viens dans votre cuisine et je vous transmets le métier, sur votre four.',
-      cta: { label: 'Voir les formations', href: '/formation-pizza/' },
+      cta: { label: 'Voir les formations' },
       photoAlt: 'Alessio devant son four à bois, casquette en cuir, la pelle en main et le feu allumé.',
     },
   },

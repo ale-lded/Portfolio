@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { training } from '../../content'
 import { whatsappFor } from '../../lib/whatsapp'
 import { Contact } from '../Contact'
+import { Emphasis } from '../Emphasis'
 import { Nav } from '../Nav'
 import '../sections.css'
 import './Training.css'
@@ -211,9 +212,9 @@ function Approach() {
         </figure>
         <div className="tr-approach__side">
           <p className="tr-approach__detail" data-reveal>
-            {approach.detail}
+            <Emphasis text={approach.detail} as="em" />
           </p>
-          <ul className="tr-chips" data-reveal>
+          <ul className="tr-chips tr-chips--adapt" data-reveal>
             {approach.adapted.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -336,7 +337,7 @@ function Programme({ tab, setTab }: { tab: string; setTab: (id: string) => void 
             onClick={() => setTab(item.id)}
             onKeyDown={(e) => onKey(e, i)}
           >
-            <span className="tr-tabs__days">{item.tab}</span>
+            <TabLabel text={item.tab} />
             <span className="tr-tabs__name">{item.name}</span>
           </button>
         ))}
@@ -430,6 +431,17 @@ const GALLERY_LAYOUT: Record<string, { shape: 'tall' | 'wide' | 'square' | 'low'
   '/formation/polpo-close': { shape: 'tall', focus: '45% 50%' },
   '/formation/zucca': { shape: 'square' },
   '/formation/pomodorini': { shape: 'wide' },
+}
+
+/** "5 jours + 2 semaines": the part after the plus can drop to a second line on a phone */
+function TabLabel({ text }: { text: string }) {
+  const [days, extra] = text.split(/ (?=\+)/)
+  return (
+    <span className="tr-tabs__days">
+      {days}
+      {extra && <span className="tr-tabs__extra"> {extra}</span>}
+    </span>
+  )
 }
 
 /* ---------- The photos: on large screens the row first slides sideways with the scroll; once

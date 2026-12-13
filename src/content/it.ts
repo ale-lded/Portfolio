@@ -276,7 +276,7 @@ export const it: Content = {
     approach: {
       label: 'Il mio approccio',
       statement: 'La formazione è prima di tutto pratica: hai le mani in pasta per la maggior parte del tempo. La teoria è breve ed essenziale: quanto basta per prevenire gli errori, adattare i tempi di lievitazione alla stagione, e capire il tuo impasto e la tua cottura in ogni situazione.',
-      detail: 'Tutto è adattato al tuo locale. Cerco con te il miglior risultato possibile con la tua attrezzatura.',
+      detail: '**Tutto è adattato al tuo locale.** Cerco con te il miglior risultato possibile con la tua attrezzatura.',
       adapted: ['Farina', 'Idratazione', 'Tempi di lievitazione', 'Mozzarella secondo il forno', 'A mano o col mattarello', 'Con o senza cornicione'],
       photo: { src: '/formation/garnish', alt: 'Alessio farcisce una pizza con il prosciutto, il forno a legna acceso dietro di lui.' },
       /** Beside the text: Alessio at the counter, cropped below the beam */

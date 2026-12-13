@@ -276,7 +276,7 @@ export const fr: Content = {
     approach: {
       label: 'Mon approche',
       statement: 'La formation est avant tout pratique : vous avez les mains dans la pâte la plupart du temps. La théorie est courte et essentielle : juste ce qu’il faut pour prévenir les erreurs, adapter les temps de levée selon la saison, et comprendre votre pâte et votre cuisson dans toutes les situations.',
-      detail: 'Tout est adapté à votre établissement. Je cherche avec vous le meilleur résultat possible avec votre matériel.',
+      detail: '**Tout est adapté à votre établissement.** Je cherche avec vous le meilleur résultat possible avec votre matériel.',
       adapted: ['Farine', 'Hydratation', 'Temps de levée', 'Mozzarella selon votre four', 'À la main ou au rouleau', 'Avec ou sans corniche'],
       photo: { src: '/formation/garnish', alt: 'Alessio garnit une pizza de jambon, le four à bois allumé derrière lui.' },
       /** Beside the text: Alessio at the counter, cropped below the beam */

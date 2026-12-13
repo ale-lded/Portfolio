@@ -341,7 +341,7 @@ export const training = {
     label: 'My approach',
     /** Lit word by word as it scrolls past */
     statement: 'The training is hands-on above all: your hands are in the dough most of the time. The theory is short and essential: just what you need to avoid mistakes, adjust rising times to the season, and understand your dough and your bake in every situation.',
-    detail: 'Everything is adapted to your place. Together we look for the best possible result with your own equipment.',
+    detail: '**Everything is adapted to your place.** Together we look for the best possible result with your own equipment.',
     adapted: ['Flour', 'Hydration', 'Rising times', 'Mozzarella for your oven', 'By hand or rolling pin', 'With or without a crust rim'],
     photo: { src: '/formation/garnish', alt: 'Alessio topping a pizza with ham, the wood-fired oven alight behind him.' },
     /** Beside the text: Alessio at the counter, cropped below the beam */

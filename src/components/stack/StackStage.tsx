@@ -21,7 +21,7 @@ const ROW_GAP = 8
 const DEG = Math.PI / 180
 
 /**
- * The second scroll stage, between "Chi sono" and "Contatti". The skills start as
+ * The second scroll stage, between the formulas and the questions. The skills start as
  * a plain list, fold into an isometric pile of plates, explode so each layer can be
  * read on its own (one at a time, same choreography, see layerFx.ts), then compress
  * into a single block.
@@ -32,15 +32,15 @@ const DEG = Math.PI / 180
  * leaf faces: on a preserve-3d container they would flatten the scene.
  */
 /**
- * Past the stack to the contact section, without playing it: one jump. The stage sees
+ * Past the stack to the questions after it, without playing it: one jump. The stage sees
  * itself finished and left behind, so its latch freezes it on the last frame and collapses
- * it, keeping the contact section in place (scrolling back up passes the finished stack).
+ * it, keeping the next section in place (scrolling back up passes the finished stack).
  * A smooth scroll here would be cut short by that collapse.
  */
-function skipToContact() {
-  const contact = document.getElementById('contact')
-  if (!contact) return
-  window.scrollTo({ top: contact.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
+function skipStack() {
+  const next = document.getElementById('faq')
+  if (!next) return
+  window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
 }
 
 export function StackStage() {
@@ -555,7 +555,7 @@ export function StackStage() {
 
         <PhaseIndicator ref={phaseRef} label={STACK_PHASES[0][1]} />
         {!reduced && (
-          <button type="button" className="stack__skip mono" ref={skipRef} onClick={skipToContact}>
+          <button type="button" className="stack__skip mono" ref={skipRef} onClick={skipStack}>
             {stack.skip} <span aria-hidden="true">↓</span>
           </button>
         )}

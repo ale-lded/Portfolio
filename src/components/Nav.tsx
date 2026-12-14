@@ -33,18 +33,38 @@ function Logo({ tone }: { tone: 'sombre' | 'clair' }) {
 export function Nav({ links = nav.links, label = nav.label }: { links?: readonly { label: string; href: string }[]; label?: string }) {
   const ref = useRef<HTMLElement>(null)
 
-  // Over the ivory "Chi sono" sheet the bar turns light: watch a thin band at the top
-  // of the viewport, where the bar sits, and switch while the sheet is under it
+  // Over the sheets of paper (.sheet) the bar turns light: watch a thin band at the top of
+  // the viewport, where the bar sits. The sheets have their own grain too: while one fills the
+  // middle of the screen, the page-wide film grain (index.css) fades out
   useEffect(() => {
     const bar = ref.current
-    const sheet = document.getElementById('about')
-    if (!bar || !sheet) return
-    const observer = new IntersectionObserver(
-      ([entry]) => bar.classList.toggle('nav--light', entry.isIntersecting),
-      { rootMargin: '0px 0px -94% 0px' },
-    )
-    observer.observe(sheet)
-    return () => observer.disconnect()
+    const sheets = document.querySelectorAll('.sheet')
+    if (!bar || !sheets.length) return
+    const root = document.documentElement
+    /** Calls back with whether any sheet is inside the band */
+    const watch = (rootMargin: string, change: (over: boolean) => void) => {
+      const inside = new Set<Element>()
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) inside.add(entry.target)
+            else inside.delete(entry.target)
+          }
+          change(inside.size > 0)
+        },
+        { rootMargin },
+      )
+      sheets.forEach((sheet) => observer.observe(sheet))
+      return observer
+    }
+    const observers = [
+      watch('0px 0px -94% 0px', (over) => bar.classList.toggle('nav--light', over)),
+      watch('-35% 0px -35% 0px', (over) => root.classList.toggle('paper-in-view', over)),
+    ]
+    return () => {
+      observers.forEach((observer) => observer.disconnect())
+      root.classList.remove('paper-in-view')
+    }
   }, [])
 
   return (

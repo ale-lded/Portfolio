@@ -22,6 +22,7 @@ export const fr: Content = {
     links: [
       { label: 'Formules', href: '#services' },
       { label: 'Méthode', href: '#methode' },
+      { label: 'FAQ', href: '#faq' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -37,10 +38,11 @@ export const fr: Content = {
 
   kitchen: {
     label: 'Sites web et photos pour restaurants',
-    title: '**Sites web et photos** pour restaurants.',
-    sub: 'J’ai géré un restaurant pendant 6 ans. Aujourd’hui, je valorise le vôtre, à Lyon, Roanne et alentour.',
+    title: '**Votre restaurant mérite un site** à la hauteur de votre cuisine.',
+    sub: 'Création de sites web et photographie pour restaurants à Lyon, Roanne et alentours.',
+    text: 'Un ancien restaurateur à vos côtés pour créer une présence en ligne claire, professionnelle et fidèle à votre établissement.',
+    cta: 'Parlons de votre projet',
     packs: 'Voir les formules',
-    whatsapp: 'WhatsApp',
     hint: 'défiler',
     chefAlt: 'Alessio garnit une pizza devant le four à bois allumé, dans son ancien restaurant.',
     platesTitle: 'Vos plats, photographiés chez vous.',
@@ -410,37 +412,37 @@ export const fr: Content = {
 
 
   stack: {
-    label: '02 — Ma méthode',
+    label: 'Méthode',
     skip: 'Passer l’animation',
     intro: {
-      heading: 'Quatre étapes, aucune surprise.',
-      text: 'Vous vous occupez de votre restaurant, je m’occupe de sa présence en ligne. Vous savez toujours où en est le projet.',
+      heading: 'Simple, de notre premier échange à la mise en ligne.',
+      text: 'Quatre étapes. Vous savez toujours où en est le projet.',
     },
     skills: [
       {
-        name: 'Écoute',
-        note: 'Votre cuisine, vos clients',
-        detail: 'On parle de votre restaurant, de votre carte et de vos clients. Je vous dis franchement ce qui est utile, sans jargon ni engagement.',
+        name: 'Échange',
+        note: 'Comprendre vos besoins',
+        detail: 'On parle de votre restaurant, de votre carte et de vos clients. Je vous dis franchement ce qui est utile, puis vous recevez un devis clair.',
       },
       {
-        name: 'Conception',
-        note: 'Devis, structure, contenus',
-        detail: 'Vous recevez un devis clair, puis on décide de l’ordre des informations et on réunit votre carte, vos textes et vos photos. Dès que j’ai tout reçu, comptez 2 à 3 semaines.',
+        name: 'Création',
+        note: 'Préparation et création',
+        detail: 'On réunit votre menu, vos textes et vos photos, on décide de l’ordre des informations, et je crée votre site.',
       },
       {
-        name: 'Design',
-        note: '5 cycles de révision inclus',
-        detail: 'Vous voyez le site avant vos clients et vous me dites ce qu’il faut changer. Cinq cycles de révision sont compris.',
+        name: 'Ajustements',
+        note: 'Présentation et ajustements',
+        detail: 'Vous voyez le site avant vos clients et vous me dites ce qu’il faut changer. Je l’ajuste avec vous.',
       },
       {
         name: 'Mise en ligne',
-        note: 'Publication et Google',
-        detail: 'Je publie le site, rapide et lisible sur téléphone, et je le déclare à Google. Ensuite, vous me sollicitez seulement quand vous en avez besoin.',
+        note: 'Publication et livraison',
+        detail: 'Je publie le site, je vérifie qu’il fonctionne bien sur téléphone et sur ordinateur, et je vous le livre.',
       },
     ],
     outro: {
-      heading: 'Du premier appel au lancement.',
-      text: 'Un seul interlocuteur, qui connaît votre métier.',
+      heading: 'Votre site est en ligne.',
+      text: 'Ensuite, vous me sollicitez seulement quand vous en avez besoin.',
     },
     phases: ['1/4 · Les étapes', '2/4 · Une par une', '3/4 · Tout ensemble', '4/4 · La méthode'],
     art: {
@@ -458,7 +460,7 @@ export const fr: Content = {
   },
 
   contact: {
-    label: '03 — Contact',
+    label: 'Contact',
     heading: 'Parlons de votre restaurant.',
     cta: 'Écrivez-moi',
     reply: 'Dites-moi en deux lignes où vous en êtes. Je vous réponds personnellement, sans engagement.',

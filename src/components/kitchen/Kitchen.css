@@ -1,7 +1,7 @@
 /* ---------- The restaurant hero (Kitchen.tsx) ----------
    380vh of stage: one pinned screen, 180vh of sequence, then one more screen where the view
-   stays pinned while the "Qui suis-je" print slides up over it (the negative margin lets
-   that print start one screen early, on top of the pinned view, as on the old stage) */
+   stays pinned while the next section (.problem, Pitch.css) slides up over it (the negative margin lets
+   it start one screen early, on top of the pinned view, as on the old stage) */
 .kitchen {
   position: relative;
   height: 380vh;
@@ -9,7 +9,7 @@
 }
 
 .kitchen__sticky {
-  /* 0 → 1 while the print covers the pinned view: it recedes, smaller and darker */
+  /* 0 → 1 while the next section covers the pinned view: it recedes, smaller and darker */
   --cover: 0;
   position: sticky;
   top: 0;
@@ -119,6 +119,10 @@
   .kitchen__copy > :nth-child(3) {
     animation-delay: 0.7s;
   }
+
+  .kitchen__copy > :nth-child(4) {
+    animation-delay: 0.85s;
+  }
 }
 
 @keyframes kitchen-ignite {
@@ -150,7 +154,7 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 300;
-  font-size: clamp(30px, 3.5vw, 72px);
+  font-size: clamp(30px, 3.5vw, 60px);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--amber);
@@ -160,9 +164,9 @@
 .kitchen__title-main {
   display: block;
   margin-bottom: 0.12em;
-  font-size: 2.1em;
+  font-size: 1.55em;
   font-weight: 560;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.04em;
   /* A warm, softened white: the full one glared against the dark */
   color: #ddd5ca;
@@ -170,7 +174,16 @@
 
 .kitchen__sub {
   margin: 28px 0 0;
-  font-size: clamp(15px, 1.25vw, 20px);
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.kitchen__text {
+  max-width: 34em;
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.55;
   color: var(--muted);
 }
 
@@ -286,8 +299,9 @@
     left: 0;
     top: 60px;
     bottom: auto;
-    height: 58vh;
-    height: 58svh;
+    /* What the words leave free (about 400px, whatever the phone), so they stay off the photo */
+    height: max(170px, 100vh - 400px);
+    height: max(170px, 100svh - 400px);
   }
 
   .kitchen__scene::after {
@@ -303,8 +317,9 @@
   .kitchen__copy {
     left: 24px;
     right: 24px;
-    bottom: 7vh;
-    bottom: 7svh;
+    bottom: 4vh;
+    /* Measured from the visible screen, not from under the phone browser's own bar */
+    bottom: calc(100vh - 96svh);
     width: auto;
   }
 
@@ -316,8 +331,18 @@
     margin-top: 16px;
   }
 
+  .kitchen__text {
+    margin-top: 10px;
+  }
+
   .kitchen__actions {
-    margin-top: 26px;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .kitchen__button {
+    padding: 0 12px;
+    font-size: 14px;
   }
 
   .kitchen__hint {
@@ -338,6 +363,26 @@
 
   .kitchen__served {
     gap: 4vh;
+  }
+}
+
+/* Small phones: both buttons still on one line */
+@media (max-width: 374px) {
+  .kitchen__button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* The narrowest phones: one button (the bar has "Formules" too), so the words keep off the face */
+@media (max-width: 340px) {
+  .kitchen__sub,
+  .kitchen__text {
+    font-size: 14px;
+  }
+
+  .kitchen__button:not(.kitchen__button--primary) {
+    display: none;
   }
 }
 

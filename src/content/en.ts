@@ -45,8 +45,9 @@ export const kitchen = {
   /** Between **double asterisks** the big part; the rest follows, finer and in amber */
   title: '**Websites and photos** for restaurants.',
   sub: 'By a former restaurant owner · Lyon – Roanne',
+  text: 'A former restaurant owner beside you, for a clear, professional online presence that is true to your place.',
+  cta: 'Let’s talk about your project',
   packs: 'See the packages',
-  whatsapp: 'WhatsApp',
   hint: 'scroll',
   chefAlt: 'Alessio topping a pizza, the wood-fired oven burning behind him, in his former restaurant.',
   platesTitle: 'Your dishes, photographed on site.',

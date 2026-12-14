@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { contact, kitchen } from '../../content'
-import { BUSINESS } from '../../lib/business'
+import { kitchen } from '../../content'
 import { clamp, easeOutCubic, lerp, sstep } from '../../lib/math'
 import { useReducedMotion } from '../../lib/useReducedMotion'
 import { Emphasis } from '../Emphasis'
 import './Kitchen.css'
-
-/** The WhatsApp chat, opening with a first message in the page's language */
-const WHATSAPP = BUSINESS.phone.replace(/\D/g, '')
-const whatsapp = WHATSAPP && `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(contact.whatsapp.message)}`
 
 /** The kitchen photo (public/hero/chef-*.jpg): its size ratio, and where the oven's fire burns in it */
 const CHEF = { ratio: 2400 / 1817, oven: { x: 0.546, y: 0.402 }, mouth: 0.17 }
@@ -108,10 +103,10 @@ export function Kitchen() {
       shift = w * (narrow.matches ? FIRE_AT.narrow : FIRE_AT.wide) - oven.x
     }
 
-    /** The sequence's scroll: the stage, less the pinned screen and the last one (the print's) */
+    /** The sequence's scroll: the stage, less the pinned screen and the last one (the next section's) */
     const length = () => stage.offsetHeight - 2 * sticky.offsetHeight
     const progress = () => clamp(-stage.getBoundingClientRect().top / Math.max(1, length()))
-    /** 0 → 1 over the last screen, as the "Qui suis-je" print slides over the pinned view */
+    /** 0 → 1 over the last screen, as the next section slides over the pinned view */
     const cover = () => clamp((-stage.getBoundingClientRect().top - length()) / Math.max(1, sticky.offsetHeight))
 
     const apply = (p: number) => {
@@ -216,15 +211,14 @@ export function Kitchen() {
             <Emphasis text={kitchen.title} className="kitchen__title-main" />
           </h1>
           <p className="kitchen__sub">{kitchen.sub}</p>
+          <p className="kitchen__text">{kitchen.text}</p>
           <div className="kitchen__actions">
-            <a className="kitchen__button kitchen__button--primary" href="#services">
+            <a className="kitchen__button kitchen__button--primary" href="#contact">
+              {kitchen.cta}
+            </a>
+            <a className="kitchen__button" href="#services">
               {kitchen.packs}
             </a>
-            {whatsapp && (
-              <a className="kitchen__button" href={whatsapp} target="_blank" rel="noreferrer">
-                {kitchen.whatsapp}
-              </a>
-            )}
           </div>
         </header>
 

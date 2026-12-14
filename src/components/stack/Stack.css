@@ -452,6 +452,7 @@
 /* ---------- Static layout for reduced motion: a plain list ---------- */
 .stack--static {
   height: auto;
+  padding-top: 96px;
 }
 
 .stack--static .stack__sticky {

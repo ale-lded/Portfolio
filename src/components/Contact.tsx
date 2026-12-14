@@ -1,4 +1,5 @@
 import { contact, person, terminal } from '../content'
+import { accueil } from '../content/accueil'
 import { siteHref } from '../lib/lang'
 import { whatsappFor } from '../lib/whatsapp'
 import { scrollToTop } from '../lib/scroll'
@@ -24,9 +25,10 @@ export function Contact({ words }: { words?: ContactWords }) {
       <section id="contact" className="section contact">
         <p className="section__label mono">{words?.label ?? contact.label}</p>
         <h2 className="contact__heading">{heading}</h2>
+        {!words && <p className="contact__text">{accueil.contact.text}</p>}
         <div className="contact__actions">
           <a className="contact__cta" href={mailto}>
-            {contact.cta} <span aria-hidden="true">→</span>
+            {words ? contact.cta : accueil.contact.cta} <span aria-hidden="true">→</span>
           </a>
           {whatsapp && (
             <a className="contact__whatsapp" href={whatsapp} target="_blank" rel="noreferrer">
@@ -37,6 +39,12 @@ export function Contact({ words }: { words?: ContactWords }) {
                 />
               </svg>
               {contact.whatsapp.label}
+            </a>
+          )}
+          {/* Written out too, for whoever has no mail app set up behind the button */}
+          {!words && (
+            <a className="contact__link" href={mailto}>
+              {contact.email}
             </a>
           )}
           {contact.links

@@ -4,12 +4,12 @@
  * Les mots entre **deux astérisques** sont mis en valeur.
  */
 export const offre = {
-  label: '01 — Formules',
+  label: 'Formules',
   heading: 'Deux formules, des prix clairs.',
   intro: 'La différence est simple : avec la première, vous fournissez vos photos. Avec la seconde, je viens les faire dans votre restaurant.',
-  instead: 'au lieu de',
   launch: {
     title: 'Offre de lancement',
+    price: 'avec l’offre de lancement',
     text: '**−30 % pour mes trois premiers clients**, sur les deux formules.',
   },
   packs: [
@@ -18,7 +18,7 @@ export const offre = {
       tag: '',
       price: '990 €',
       launchPrice: '693 €',
-      text: 'Un site d’une ou deux pages pour votre restaurant, avec vos textes et vos photos.',
+      text: 'Un site web professionnel pour présenter votre restaurant, où vos clients trouvent facilement toutes les informations importantes.',
       lead: 'Ce qui est inclus',
       includes: [
         'Une ou deux pages : le restaurant, le menu, les infos pratiques, le contact',
@@ -29,8 +29,8 @@ export const offre = {
         'Les bases du référencement local sur Google',
         'La mise en ligne',
         '5 cycles de révision',
-        'Livré en 2 à 3 semaines, dès que j’ai tous vos contenus',
-        '5 petites modifications offertes dans les 3 mois après la mise en ligne',
+        'Livré en 2 à 3 semaines, dès que j’ai tous vos contenus',
+        '5 petites modifications offertes dans les 3 mois après la mise en ligne',
       ],
       note: 'Vous fournissez les textes, le logo et les photos. La fiche Google est en option.',
       cta: 'Parler du Site Essentiel',
@@ -41,7 +41,7 @@ export const offre = {
       tag: 'Conseillé',
       price: '1 690 €',
       launchPrice: '1 183 €',
-      text: 'Le site, et les images qui vont avec : je viens photographier vos plats et votre salle.',
+      text: 'Une solution complète : le site et des photos professionnelles, pour présenter votre restaurant de façon cohérente et valoriser son identité.',
       lead: 'Tout le Site Essentiel, et en plus',
       includes: [
         'Une séance photo chez vous : plats, produits, détails, ambiance',
@@ -57,9 +57,9 @@ export const offre = {
     },
   ],
   terms: [
-    { title: 'Sans abonnement', text: 'Aucun forfait mensuel imposé. Cinq petites modifications, jusqu’à 30 minutes chacune, sont offertes pendant 3 mois. Ensuite, chacune coûte 30 €. Pour une demande plus importante, je vous fais un devis.' },
+    { title: 'Sans abonnement', text: 'Aucun forfait mensuel imposé. Cinq petites modifications, jusqu’à 30 minutes chacune, sont offertes pendant 3 mois. Ensuite, chacune coûte 30 €. Pour une demande plus importante, je vous fais un devis.' },
     { title: 'En complément, sur devis', text: 'Site de plus de deux pages, menu numérique, outil de réservation externe, séance photo ou vidéo supplémentaire, fonctionnalité particulière.' },
     { title: 'À prévoir à part', text: 'Le nom de domaine, l’hébergement et les abonnements à vos outils. Leur coût est indiqué dans le devis.' },
   ],
-  tax: 'TVA non applicable. Les conditions de propriété du site et les éventuels frais de déplacement sont fixés avec vous avant de commencer.',
+  tax: 'TVA non applicable. Les éventuels frais de déplacement sont fixés avec vous avant de commencer.',
 }

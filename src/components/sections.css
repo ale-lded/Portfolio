@@ -103,6 +103,11 @@
   color: var(--amber);
 }
 
+/* Only where the formulas are swiped (below) */
+.packs-tabs {
+  display: none;
+}
+
 /* The two formulas: two columns of the same sheet, a hairline between them */
 .packs {
   display: grid;
@@ -129,6 +134,10 @@
 }
 
 .pack__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   font-size: calc(clamp(24px, 2.4vw, 32px) * var(--s));
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -137,7 +146,6 @@
 
 .pack__tag {
   display: inline-block;
-  margin-left: 14px;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--amber);
@@ -145,7 +153,6 @@
   font-size: calc(13px * var(--s));
   font-weight: 400;
   letter-spacing: 0;
-  vertical-align: middle;
 }
 
 .pack__price {
@@ -410,29 +417,82 @@
     border-radius: 8px;
   }
 
-  .packs,
   .terms {
     grid-template-columns: 1fr;
   }
 
+  .packs-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 480px;
+    margin-top: 40px;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+  }
+
+  .packs-tabs button {
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--body);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .packs-tabs button span {
+    display: block;
+    font-weight: 400;
+  }
+
+  .packs-tabs button[aria-pressed='true'] {
+    background: var(--text);
+    color: #f2eee8;
+  }
+
+  /* Two cards to swipe, from edge to edge of the sheet; the next one always shows a little */
   .packs {
-    margin-top: 48px;
+    --inset: calc(var(--pad) - var(--edge));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(93%, 440px);
+    gap: 12px;
+    margin: 16px calc(var(--inset) * -1) 0;
+    padding-inline: var(--inset);
+    border: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--inset);
+    scrollbar-width: none;
+  }
+
+  .packs::-webkit-scrollbar {
+    display: none;
   }
 
   .pack,
   .pack + .pack {
-    padding: 36px 0 40px;
-    border-left: 0;
+    padding: 28px 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    scroll-snap-align: start;
   }
 
   .pack + .pack {
-    border-top: 1px solid var(--line-strong);
-    padding-inline: 20px;
-    margin-inline: -20px;
+    scroll-snap-align: end;
   }
 
   .pack__cta {
-    padding-inline: 22px;
+    padding-inline: 18px;
+    white-space: nowrap;
   }
   .services__training-body {
     padding: 0 10px;
@@ -449,5 +509,14 @@
 
   .lightbox__close {
     top: 14px;
+  }
+}
+
+/* The narrowest phones: the formulas' buttons, smaller, stay inside their card */
+@media (max-width: 345px) {
+  .pack__cta {
+    padding-inline: 14px;
+    font-size: 14px;
+    white-space: normal;
   }
 }

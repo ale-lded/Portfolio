@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { offre } from '../content/offre'
 import { whatsappFor } from '../lib/whatsapp'
 import { Emphasis } from './Emphasis'
@@ -6,6 +7,24 @@ import './sections.css'
 /** The two formulas for restaurants, side by side on the sheet of paper. #services is
  *  where links lead. */
 export function Offers() {
+  // Phones and tablets: the two are cards to swipe (sections.css), with a button each above
+  const packs = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(0)
+
+  /** The card in view: the last one once the row is past half its travel */
+  const follow = () => {
+    const row = packs.current!
+    const travel = row.scrollWidth - row.clientWidth
+    if (travel > 0) setShown(Math.round((row.scrollLeft / travel) * (offre.packs.length - 1)))
+  }
+
+  const show = (i: number) => {
+    const row = packs.current!
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const left = ((row.scrollWidth - row.clientWidth) * i) / (offre.packs.length - 1)
+    row.scrollTo({ left, behavior: still ? 'instant' : 'smooth' })
+  }
+
   return (
     <>
       {/* Outside the sheet, whose arrival moves it: the links land in the same place every time */}
@@ -15,7 +34,15 @@ export function Offers() {
         <h2 className="about__heading">{offre.heading}</h2>
         <p className="about__intro">{offre.intro}</p>
 
-        <div className="packs">
+        <div className="packs-tabs" role="group" aria-label={offre.tabsLabel}>
+          {offre.packs.map((pack, i) => (
+            <button key={pack.name} type="button" aria-pressed={i === shown} onClick={() => show(i)}>
+              {pack.name} <span>{pack.price}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="packs" ref={packs} onScroll={follow}>
           {offre.packs.map((pack) => (
             <article key={pack.name} className={`pack${pack.tag ? ' pack--featured' : ''}`}>
               <h3 className="pack__name">

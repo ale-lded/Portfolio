@@ -7,6 +7,8 @@ export const offre = {
   label: 'Formules',
   heading: 'Deux formules, des prix clairs.',
   intro: 'La différence est simple : avec la première, vous fournissez vos photos. Avec la seconde, je viens les faire dans votre restaurant.',
+  /** Sur téléphone, au-dessus des deux fiches à faire glisser */
+  tabsLabel: 'Choisir une formule',
   launch: {
     title: 'Offre de lancement',
     price: 'avec l’offre de lancement',

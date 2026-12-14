@@ -488,6 +488,7 @@ export function StackStage() {
 
   return (
     <section
+      id="methode"
       className={`stack${reduced ? ' stack--static' : ''}`}
       ref={stageRef}
       aria-labelledby="stack-heading"

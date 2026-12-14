@@ -33,5 +33,11 @@ export async function onRequest({ request, next, env }) {
   }
 
   if (MAIN_HOSTS.includes(url.hostname) && LONG[path]) return moveTo(LONG[path])
+
+  // The home is French only: its English and Italian versions lead to it. Cached for a day
+  // only, so the languages can come back
+  if (path === '/en/' || path === '/it/') {
+    return new Response(null, { status: 301, headers: { Location: new URL('/', url).href, 'Cache-Control': 'public, max-age=86400' } })
+  }
   return next()
 }

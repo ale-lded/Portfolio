@@ -148,107 +148,6 @@ export const it: Content = {
     },
   },
 
-  about: {
-    label: '02 — Chi sono',
-    heading: 'Ho gestito un ristorante per 6 anni. Oggi valorizzo il tuo.',
-    stats: [
-      { value: '12', label: 'anni davanti al forno' },
-      { value: '6', label: 'anni titolare del mio ristorante' },
-      { value: '15.000', label: 'km in bici fino al Giappone' },
-    ],
-    // Le parole tra **doppi asterischi** vengono evidenziate
-    chapters: [
-      {
-        label: 'Prima',
-        place: 'Italia → Francia',
-        title: 'Dietro il bancone',
-        text: 'Sono italiano: è in Italia che ho imparato il mestiere, **al forno e poi come pizzaiolo**. A ventitré anni sono venuto in Francia per tre mesi in una pizzeria. Ci sono rimasto, fino a diventare **titolare** del mio ristorante per sei anni.',
-      },
-      {
-        label: 'La strada',
-        place: 'Francia → Giappone',
-        title: 'Una pausa in bici',
-        text: 'Ho venduto il ristorante e sono partito per **quindici mesi in bici fino al Giappone**. Volevo prendermi il tempo per capire cosa fare dopo, lontano dalla cucina. Lungo la strada ho deciso di fare delle mie passioni un mestiere.',
-      },
-      {
-        label: 'Oggi',
-        place: 'Lione – Roanne',
-        title: 'Il web, la foto e la pizza',
-        text: 'Creo **siti**, **fotografo i tuoi piatti** e **insegno il forno a legna**, con la pazienza di chi è stato dalla tua parte del bancone.',
-      },
-    ],
-    photo: {
-      src: '/photos/fuji.webp',
-      small: '/photos/fuji-1040.webp',
-      width: 2000,
-      height: 1360,
-      alt: 'Alessio in piedi accanto alla sua bici da viaggio carica, in riva a un lago, con il monte Fuji che spunta sopra le nuvole.',
-      caption: 'Il monte Fuji, una tappa del nostro viaggio.',
-      film: 'Pentax MX (1976) · Fujifilm 35 mm',
-      open: 'Apri la foto',
-      close: 'Chiudi',
-      story: 'Scatto ancora in pellicola: ogni fotogramma conta, quindi ti prendi il tuo tempo. Cerco di costruire i siti allo stesso modo.',
-    },
-  },
-
-  services: {
-    label: '03 — Servizi',
-    heading: '**Sito, foto e video,** in un unico pacchetto.',
-    card: {
-      open: 'Cosa comprende',
-      close: 'Gira',
-      ideal: 'Ideale per',
-      includes: 'Comprende',
-      recommended: 'Consigliato',
-      cta: { label: 'Parliamone', href: '#contact' },
-    },
-    items: [
-      {
-        name: 'Essenziale',
-        text: 'L’essenziale per farti trovare e mettere appetito: una pagina chiara, e i tuoi piatti in foto.',
-        price: '990 €',
-        scope: ['Sito di una pagina: menu, orari, mappa', 'Servizio foto di 2 h, 10 foto ritoccate', 'Scheda Google ottimizzata'],
-        area: 'region',
-        ideal: 'Un piccolo ristorante senza sito, o con foto che non gli somigliano.',
-        includes: ['Sito di una pagina: menu, orari, mappa, pulsante chiamata o prenotazione', 'Servizio foto di 2 ore da te, 10 foto ritoccate', 'Scheda Google ottimizzata: foto, orari, descrizione', 'Note legali comprese', 'Online in 2 settimane', 'Hosting e dominio a tuo carico'],
-      },
-      {
-        name: 'Completo',
-        text: 'Tutto quello che serve per riempire la sala: un vero sito, mezza giornata di foto e la tua scheda Google completa.',
-        price: '1.490 €',
-        scope: ['Sito completo: home, menu, galleria, prenotazioni', 'Mezza giornata di foto, 25 foto ritoccate', 'Scheda Google completa'],
-        recommended: true,
-        area: 'region',
-        ideal: 'Un ristorante che vuole mostrarsi come si deve, online e sui social.',
-        includes: ['Sito completo: home, menu, galleria, contatti, prenotazioni', 'Servizio foto di mezza giornata, 25 foto ritoccate', 'Scheda Google completa', 'Menu con QR code per i tavoli', 'Hosting e dominio a tuo carico'],
-      },
-      {
-        name: 'Premium',
-        text: 'Il pacchetto Completo, per tutto l’anno: dei video per i social, un secondo servizio di stagione, e niente da gestire.',
-        price: '1.990 €',
-        scope: ['Tutto il pacchetto Completo', '3 video corti verticali', '2° servizio foto di stagione nell’anno'],
-        area: 'region',
-        ideal: 'Un ristorante che cambia menu con le stagioni, e pubblica spesso.',
-        includes: ['Tutto il pacchetto Completo', '3 video corti verticali (30–60 s) per Instagram e Facebook', 'Un 2° servizio foto nell’anno, per la nuova stagione', 'Hosting e dominio compresi il 1° anno', '5 modifiche incluse'],
-      },
-    ],
-    launch: {
-      title: 'Offerta di lancio',
-      text: '**−30% per i primi 3 clienti**, fino al 31 marzo 2027. In cambio: una recensione su Google, e il permesso di mostrare il tuo sito come esempio.',
-    },
-    others: {
-      text: 'Sei artigiano, commerciante o lavori in proprio in un altro mestiere? Creo anche il tuo sito, con le foto sul posto se servono.',
-      cta: { label: 'Parliamo del tuo progetto', href: '#contact' },
-    },
-    training: {
-      label: 'E inoltre',
-      heading: 'Formazione pizza e forno a legna',
-      text: 'Dodici anni davanti al forno, sei da titolare del mio ristorante. Vengo nella tua cucina e ti insegno il mestiere, sul tuo forno.',
-      cta: { label: 'Vedi la formazione' },
-      photoAlt: 'Alessio davanti al suo forno a legna, coppola di pelle, la pala in mano e il fuoco acceso.',
-    },
-  },
-
   training: {
     nav: {
       label: 'Formazione',
@@ -481,8 +380,8 @@ export const it: Content = {
     web: {
       label: 'E poi',
       heading: 'Un sito e delle foto per il tuo ristorante?',
-      text: 'La stessa persona, per il resto: un sito, le foto dei tuoi piatti e la tua scheda Google, in un solo pacchetto.',
-      cta: { label: 'Vedi i pacchetti sito web', href: '/it/#services' },
+      text: 'La stessa persona, per il resto: il tuo sito e le foto dei tuoi piatti.',
+      cta: { label: 'Vedi le formule (in francese)', href: '/#services' },
     },
     contact: {
       label: 'Contatti',
@@ -554,6 +453,7 @@ export const it: Content = {
       toggle: 'on',
       email: 'nome@studio.it',
       live: 'Online',
+      site: { title: 'Il tuo locale', tags: ['Menù', 'Foto', 'Orari'] },
     },
   },
 

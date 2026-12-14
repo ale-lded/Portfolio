@@ -14,7 +14,7 @@ export type Content = Omit<typeof en, 'default'>
 
 const copy: Record<Lang, Content> = { en, it, fr }
 
-export const { person, nav, hero, kitchen, code, work, about, services, training, stack, contact, backstage, race, terminal, dial } =
+export const { person, nav, hero, kitchen, code, work, training, stack, contact, backstage, race, terminal, dial } =
   copy[pageLang]
 
-export type { Service, Step } from './content/en'
+export type { Step } from './content/en'

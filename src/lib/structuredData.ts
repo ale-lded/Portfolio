@@ -1,6 +1,7 @@
-import { contact, person, services, training } from '../content'
+import { contact, person, training } from '../content'
+import { offre } from '../content/offre'
 import { BUSINESS } from './business'
-import { LANGS, pageLang } from './lang'
+import { page } from './lang'
 
 /**
  * Structured data (schema.org JSON-LD) for this language's page: who the business is,
@@ -9,12 +10,9 @@ import { LANGS, pageLang } from './lang'
  * <head> at build time, from the same copy as the page, so the two never drift apart.
  */
 export function structuredData(site: string, description: string) {
-  const path = LANGS.find((l) => l.code === pageLang)!.path
   const ids = { business: `${site}/#business`, person: `${site}/#person`, website: `${site}/#website` }
-  const area = {
-    region: { '@type': 'AdministrativeArea', name: BUSINESS.areas.region },
-    country: { '@type': 'Country', name: BUSINESS.areas.country },
-  }
+  const area = ['Lyon', 'Roanne'].map((name) => ({ '@type': 'City', name }))
+  const offers = page === 'training' ? training.formulas.items : offre.packs
 
   return {
     '@context': 'https://schema.org',
@@ -24,9 +22,9 @@ export function structuredData(site: string, description: string) {
         '@id': ids.business,
         name: person.name,
         description,
-        url: `${site}${path}`,
+        url: `${site}/`,
         logo: `${site}/logo/logo-google-1200.png`,
-        image: `${site}/photos/fuji.webp`,
+        image: `${site}/hero/chef-1200.jpg`,
         email: contact.email,
         telephone: BUSINESS.phone,
         address: {
@@ -36,14 +34,13 @@ export function structuredData(site: string, description: string) {
           addressRegion: BUSINESS.address.region,
           addressCountry: BUSINESS.address.country,
         },
-        areaServed: [area.region, area.country],
-        knowsLanguage: LANGS.map((l) => l.code),
+        areaServed: area,
         founder: { '@id': ids.person },
         sameAs: [BUSINESS.github],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: services.heading.replace(/\*\*/g, ''),
-          itemListElement: [...services.items, ...training.formulas.items].map((item) => ({
+          name: page === 'training' ? training.formulas.heading : offre.heading,
+          itemListElement: offers.map((item) => ({
             '@type': 'Offer',
             // The fixed price on the card, as a figure: "1 490 €" → 1490
             priceSpecification: {
@@ -55,7 +52,7 @@ export function structuredData(site: string, description: string) {
               '@type': 'Service',
               name: item.name,
               description: item.text,
-              areaServed: area[item.area],
+              areaServed: area,
               provider: { '@id': ids.business },
             },
           })),
@@ -66,7 +63,7 @@ export function structuredData(site: string, description: string) {
         '@id': ids.person,
         name: person.name,
         jobTitle: person.role,
-        url: `${site}${path}`,
+        url: `${site}/`,
         worksFor: { '@id': ids.business },
         sameAs: [BUSINESS.github],
       },
@@ -75,7 +72,7 @@ export function structuredData(site: string, description: string) {
         '@id': ids.website,
         url: `${site}/`,
         name: person.name,
-        inLanguage: LANGS.map((l) => l.code),
+        inLanguage: 'fr',
         publisher: { '@id': ids.business },
       },
     ],

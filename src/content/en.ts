@@ -172,142 +172,6 @@ export const work = {
   },
 }
 
-export const about = {
-  label: '02 — About',
-  heading: 'I ran a restaurant for 6 years. Now I help yours shine.',
-  /** The ride in numbers: each value decodes out of binary when the strip comes into view */
-  stats: [
-    { value: '12', label: 'years at the oven' },
-    { value: '6', label: 'years running my own restaurant' },
-    { value: '15,000', label: 'km by bike to Japan' },
-  ],
-  /**
-   * The bio as three stops on a route that draws itself on scroll.
-   * Words between **double asterisks** are highlighted: the phrases a skimming reader should catch.
-   */
-  chapters: [
-    {
-      label: 'Before',
-      place: 'Italy → France',
-      title: 'Behind the counter',
-      text: 'I’m Italian, and Italy is where I learned the trade: **at the oven, then as a pizzaiolo**. At twenty-three I came to France for three months in a pizzeria. I stayed, and ended up **owning** my own restaurant for six years.',
-    },
-    {
-      label: 'The road',
-      place: 'France → Japan',
-      title: 'A break on two wheels',
-      text: 'I sold the restaurant and spent **fifteen months cycling to Japan**. I wanted time to work out what came next, away from the kitchen. Somewhere on the road, I decided to turn what I love into my work.',
-    },
-    {
-      label: 'Today',
-      place: 'Lyon – Roanne',
-      title: 'Web, photos and pizza',
-      text: 'I build **websites**, **photograph your dishes** and **teach the wood-fired oven**, with the patience of someone who’s stood on your side of the counter.',
-    },
-  ],
-  /** The film photo beside the bio: opens larger on click */
-  photo: {
-    src: '/photos/fuji.webp',
-    /** A 1040px copy for the page itself (520px wide at most, on 2x screens); the lightbox keeps the original */
-    small: '/photos/fuji-1040.webp',
-    width: 2000,
-    height: 1360,
-    alt: 'Alessio standing with his loaded touring bike by a lake, Mount Fuji rising above the clouds behind him.',
-    caption: 'Mount Fuji, a stop on our ride.',
-    film: 'Pentax MX (1976) · Fujifilm 35 mm',
-    open: 'Open the photo',
-    close: 'Close',
-    story: 'I still shoot film: every frame counts, so you take your time with it. I try to build websites the same way.',
-  },
-}
-
-export type Service = {
-  name: string
-  text: string
-  /** The fixed price, on the front of the card: "€990" */
-  price: string
-  /** What that price buys, in a few short lines under it: no "from", no surprises */
-  scope: string[]
-  /** A smaller line under the text */
-  note?: string
-  /** The one to pick when unsure: a tag on the card, and its border lit */
-  recommended?: boolean
-  /** Where the offer is available, for search engines (src/lib/structuredData.ts):
-   *  the whole country when it is done remotely, the region when it means being there */
-  area: 'country' | 'region'
-  /** The back of the card: who it is for, and what it includes */
-  ideal: string
-  includes: string[]
-}
-
-/**
- * The packages for restaurants (site, photos, video and Google listing in one price), then a
- * short word for the pizza training, which has its own page (training, below).
- */
-export const services = {
-  label: '03 — Services',
-  /** The words between **double asterisks** are the big part; the rest follows, finer */
-  heading: '**Website, photos and video,** in one package.',
-  /** The words on the card's buttons and back, shared by every offer */
-  card: {
-    open: 'What’s included',
-    close: 'Flip back',
-    ideal: 'Ideal for',
-    includes: 'Included',
-    recommended: 'Recommended',
-    cta: { label: 'Let’s talk', href: '#contact' },
-  },
-  /** The packages for restaurants: the hero's "See the packages" lands here */
-  items: [
-    {
-      name: 'Essential',
-      text: 'The basics to be found and make people hungry: one clear page, and your dishes in photos.',
-      price: '€990',
-      scope: ['A one-page site: menu, hours, map', '2-hour photo shoot, 10 edited photos', 'Optimised Google listing'],
-      area: 'region',
-      ideal: 'A small restaurant with no website yet, or photos that don’t do it justice.',
-      includes: ['A one-page site: menu, opening hours, map, call or booking button', 'A 2-hour photo shoot at your place, 10 edited photos', 'Your Google listing optimised: photos, hours, description', 'Legal notice included', 'Online in 2 weeks', 'Hosting and domain paid by you'],
-    },
-    {
-      name: 'Complete',
-      text: 'Everything it takes to fill the room: a real website, half a day of photos and your complete Google listing.',
-      price: '€1,490',
-      scope: ['A full site: home, menu, gallery, booking', 'Half-day shoot, 25 edited photos', 'Your Google listing, complete'],
-      recommended: true,
-      area: 'region',
-      ideal: 'A restaurant that wants to show itself properly, online and on social media.',
-      includes: ['A full site: home, menu, gallery, contact, booking', 'A half-day photo shoot, 25 edited photos', 'Your Google listing, complete', 'A QR code menu for the tables', 'Hosting and domain paid by you'],
-    },
-    {
-      name: 'Premium',
-      text: 'The Complete package, all year round: videos for social media, a second seasonal shoot, and nothing to manage.',
-      price: '€1,990',
-      scope: ['Everything in Complete', '3 short vertical videos', 'A 2nd seasonal shoot in the year'],
-      area: 'region',
-      ideal: 'A restaurant whose menu changes with the seasons, and that posts often.',
-      includes: ['Everything in the Complete package', '3 short vertical videos (30–60 s) for Instagram and Facebook', 'A 2nd photo shoot in the year, for the new season', 'Hosting and domain included the first year', '5 changes included'],
-    },
-  ] satisfies Service[],
-  /** Under the packages: the first clients' discount, while it lasts */
-  launch: {
-    title: 'Launch offer',
-    text: '**−30% for the first 3 clients**, until 31 March 2027. In return: a Google review, and permission to show your site as an example.',
-  },
-  /** Under the packages too: the other trades are welcome */
-  others: {
-    text: 'A craftsman, a shop or a freelancer in another trade? I build your website too, with photos on site if you need them.',
-    cta: { label: 'Let’s talk about your project', href: '#contact' },
-  },
-  /** Under the packages: a short word for the training, which has its own page */
-  training: {
-    label: 'Also',
-    heading: 'Pizza & wood-fired oven training',
-    text: 'Twelve years at the oven, six of them running my own restaurant. I come to your kitchen and teach you the trade, on your own oven.',
-    cta: { label: 'See the training' },
-    photoAlt: 'Alessio at his wood-fired oven in a leather cap, the peel in his hands and the fire burning.',
-  },
-}
-
 /**
  * The pizza training page (en/pizza-training/, src/training.tsx): the oven and the approach,
  * who it is for, the three formulas and their full programmes, the photos, how it goes,
@@ -548,8 +412,8 @@ export const training = {
   web: {
     label: 'Also',
     heading: 'A website and photos for your restaurant?',
-    text: 'The same person, for the rest: a website, photos of your dishes and your Google listing, in one package.',
-    cta: { label: 'See the website packages', href: '/en/#services' },
+    text: 'The same person, for the rest: your website and photos of your dishes.',
+    cta: { label: 'See the offer (in French)', href: '/#services' },
   },
   /** The contact at the foot of the page, about the training: the email carries the questionnaire */
   contact: {
@@ -639,6 +503,7 @@ export const stack = {
     email: 'name@studio.com',
     /** The launch badge on the last plate */
     live: 'Live',
+    site: { title: 'Your place', tags: ['Menu', 'Photos', 'Hours'] },
   },
 }
 

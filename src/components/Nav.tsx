@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { nav } from '../content'
-import { LANGS, pageLang, siteHref } from '../lib/lang'
+import { page, siteHref } from '../lib/lang'
 import { LangDial } from './LangDial'
 import './Nav.css'
 
-/** The home page in this page's language: where the logo leads */
-const home = siteHref(LANGS.find((l) => l.code === pageLang)!.path)
+/** The home page, in French only: where the logo leads */
+const home = siteHref('/')
 
 /**
  * The logo, in the bar's two colours: "sombre" on the dark bar, "clair" over the paper
@@ -61,7 +61,8 @@ export function Nav({ links = nav.links, label = nav.label }: { links?: readonly
             </li>
           ))}
         </ul>
-        <LangDial />
+        {/* The home is French only; the training keeps its three languages */}
+        {page === 'training' && <LangDial />}
       </div>
     </nav>
   )

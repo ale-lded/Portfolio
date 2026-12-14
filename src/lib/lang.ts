@@ -4,9 +4,9 @@
  * that is what lets search engines list the French site for a search in French.
  */
 export const LANGS = [
-  { code: 'en', short: 'EN', name: 'English', path: '/en/' },
-  { code: 'it', short: 'IT', name: 'Italiano', path: '/it/' },
-  { code: 'fr', short: 'FR', name: 'Français', path: '/' },
+  { code: 'en', short: 'EN', name: 'English' },
+  { code: 'it', short: 'IT', name: 'Italiano' },
+  { code: 'fr', short: 'FR', name: 'Français' },
 ] as const
 
 export type Lang = (typeof LANGS)[number]['code']
@@ -43,7 +43,6 @@ const KEY = 'lang'
 const SCROLL_KEY = 'lang-scroll'
 
 const isLang = (value: string | null | undefined): value is Lang => LANGS.some((l) => l.code === value)
-const byCode = (code: Lang) => LANGS.find((l) => l.code === code)!
 
 declare global {
   /** Set by scripts/prerender.mjs while it writes each language's page at build time */
@@ -64,9 +63,6 @@ export const page: Page = (() => {
   return value === 'training' ? 'training' : 'home'
 })()
 
-/** The home page in a language */
-export const homePath = (lang: Lang) => byCode(lang).path
-
 /** The training page in a language, as a link from wherever the visitor is */
 export const trainingHref = (lang: Lang) => {
   if (onTrainingHost()) return TRAINING_SHORT[lang]
@@ -82,16 +78,7 @@ export const siteHref = (path: string) => {
 }
 
 /** This same page in another language */
-const pathFor = (lang: Lang) => (page === 'training' ? trainingHref(lang) : homePath(lang))
-
-function saved(): Lang | null {
-  try {
-    const value = localStorage.getItem(KEY)
-    return isLang(value) ? value : null
-  } catch {
-    return null
-  }
-}
+const pathFor = (lang: Lang) => (page === 'training' ? trainingHref(lang) : '/')
 
 /** Opens the page in another language, at the same point of the scroll, and remembers the choice. */
 export function goToLang(lang: Lang) {
@@ -105,20 +92,14 @@ export function goToLang(lang: Lang) {
 }
 
 /**
- * Runs before the app renders. The home page is French: a visitor who chose another
- * language before is sent back to it, and a ?lang= link wins over that. Never by the
- * browser's language: crawlers read pages with an English browser and must find the
- * French home where it is. The /en/ and /it/ pages are never redirected: someone who
- * opens one asked for it. Returns false when the page is about to change.
+ * Runs before the app renders: on the training, a ?lang= link opens that language's page. The
+ * home is French only. Returns false when the page is about to change.
  */
 export function settleLang(): boolean {
   const params = new URLSearchParams(window.location.search)
   const asked = params.get('lang')
-  let target: Lang | null = isLang(asked) ? asked : null
-
-  // Only the French home sends a returning visitor to their language: a link to another
-  // page was followed on purpose
-  if (!target && pageLang === 'fr' && page === 'home') target = saved()
+  if (page === 'home') return true
+  const target: Lang | null = isLang(asked) ? asked : null
 
   if (target && target !== pageLang) {
     window.location.replace(pathFor(target) + window.location.hash)

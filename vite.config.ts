@@ -4,15 +4,10 @@ import { defineConfig, type Plugin } from 'vite'
 
 /** A page's HTML file, and the address it has online (from the group's origin, below) */
 type Page = { html: string; url: string }
-type Group = { origin: (site: string) => string; pages: Record<'fr' | 'en' | 'it', Page> }
+type Group = { origin: (site: string) => string; pages: Record<string, Page> }
 
-/** One page per language: index.html is French, the home of a business in France; en/ and
- *  it/ the translations (src/lib/lang.ts) */
-const pages = {
-  fr: { html: 'index.html', url: '/' },
-  en: { html: 'en/index.html', url: '/en/' },
-  it: { html: 'it/index.html', url: '/it/' },
-}
+/** The home, in French only */
+const pages = { fr: { html: 'index.html', url: '/' } }
 /** The pizza training, its own page in the same three languages (TRAINING_PATHS in
  *  src/lib/lang.ts). Built at formation-pizza/ …, online on its own subdomain at /, /en/,
  *  /it/ (functions/_middleware.js) */

@@ -20,8 +20,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const out = resolve(root, 'dist-ssr')
 const pages = [
   { lang: 'fr', page: 'home', html: 'dist/index.html' },
-  { lang: 'en', page: 'home', html: 'dist/en/index.html' },
-  { lang: 'it', page: 'home', html: 'dist/it/index.html' },
   { lang: 'fr', page: 'training', html: 'dist/formation-pizza/index.html' },
   { lang: 'en', page: 'training', html: 'dist/en/pizza-training/index.html' },
   { lang: 'it', page: 'training', html: 'dist/it/formazione-pizza/index.html' },

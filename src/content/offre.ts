@@ -1,0 +1,65 @@
+/**
+ * Les formules pour les restaurants : la feuille de papier de l'accueil (components/Offers.tsx)
+ * et les données structurées. En français seulement, comme l'accueil.
+ * Les mots entre **deux astérisques** sont mis en valeur.
+ */
+export const offre = {
+  label: '01 — Formules',
+  heading: 'Deux formules, des prix clairs.',
+  intro: 'La différence est simple : avec la première, vous fournissez vos photos. Avec la seconde, je viens les faire dans votre restaurant.',
+  instead: 'au lieu de',
+  launch: {
+    title: 'Offre de lancement',
+    text: '**−30 % pour mes trois premiers clients**, sur les deux formules.',
+  },
+  packs: [
+    {
+      name: 'Site Essentiel',
+      tag: '',
+      price: '990 €',
+      launchPrice: '693 €',
+      text: 'Un site d’une ou deux pages pour votre restaurant, avec vos textes et vos photos.',
+      lead: 'Ce qui est inclus',
+      includes: [
+        'Une ou deux pages : le restaurant, le menu, les infos pratiques, le contact',
+        'Un menu facile à lire sur téléphone',
+        'Adresse, horaires, téléphone et plan d’accès',
+        'Votre lien de réservation, si vous en avez un',
+        'Un design fait pour vous, sur mobile et ordinateur',
+        'Les bases du référencement local sur Google',
+        'La mise en ligne',
+        '5 cycles de révision',
+        'Livré en 2 à 3 semaines, dès que j’ai tous vos contenus',
+        '3 mois de petites modifications offertes après la mise en ligne',
+      ],
+      note: 'Vous fournissez les textes, le logo et les photos. La fiche Google est en option.',
+      cta: 'Parler du Site Essentiel',
+      message: 'Bonjour Alessio, je suis intéressé par le Site Essentiel pour mon restaurant.',
+    },
+    {
+      name: 'Site Signature',
+      tag: 'Conseillé',
+      price: '1 690 €',
+      launchPrice: '1 183 €',
+      text: 'Le site, et les images qui vont avec : je viens photographier vos plats et votre salle.',
+      lead: 'Tout le Site Essentiel, et en plus',
+      includes: [
+        'Une séance photo chez vous : plats, produits, détails, ambiance',
+        'Le tri et les retouches, les meilleures photos sur votre site',
+        'Les autres photos finales pour Instagram et vos supports',
+        'Des photos que vous utilisez librement, sans limite de durée',
+        'De courtes séquences vidéo pour animer le site',
+        'Votre fiche Google, créée ou remise en ordre',
+      ],
+      note: 'Le nombre de photos dépend de votre carte et de votre salle. Les vidéos sont livrées sans montage complexe ; je ne fais ni Reels ni gestion de réseaux.',
+      cta: 'Parler du Site Signature',
+      message: 'Bonjour Alessio, je suis intéressé par le Site Signature pour mon restaurant.',
+    },
+  ],
+  terms: [
+    { title: 'Sans abonnement', text: 'Aucun forfait mensuel imposé. Les petites modifications, jusqu’à 30 minutes, sont offertes pendant 3 mois, puis coûtent 30 €. Pour une demande plus importante, je vous fais un devis.' },
+    { title: 'En complément, sur devis', text: 'Site de plus de deux pages, menu numérique, outil de réservation externe, séance photo ou vidéo supplémentaire, fonctionnalité particulière.' },
+    { title: 'À prévoir à part', text: 'Le nom de domaine, l’hébergement et les abonnements à vos outils. Leur coût est indiqué dans le devis.' },
+  ],
+  tax: 'TVA non applicable. Les conditions de propriété du site et les éventuels frais de déplacement sont fixés avec vous avant de commencer.',
+}

@@ -7,43 +7,22 @@
     <link rel="apple-touch-icon" href="/logo/apple-touch-icon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0A0A0B" />
-    <title>Création de sites web à Lyon et dans le Rhône · Alessio Mura</title>
-    <meta name="description" content="Web designer et développeur près de Lyon&nbsp;: création et refonte de sites sur mesure, rapides et pensés pour le mobile, pour artisans, restaurants et commerces." />
+    <title>Site internet et photos pour restaurant, Lyon – Roanne · Alessio Mura</title>
+    <meta name="description" content="Création de site internet et photographie culinaire pour restaurants et pizzerias, à Lyon, Roanne et alentour, par un ancien restaurateur. Dès 990&nbsp;€." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Alessio Mura — Des sites web sur mesure" />
+    <meta property="og:title" content="Sites web et photos pour restaurants · Alessio Mura" />
     <meta
       property="og:description"
-      content="Refonte, site vitrine, photo et vidéo pour votre entreprise, conçus et développés près de Lyon."
+      content="J’ai géré un restaurant pendant 6 ans. Aujourd’hui, je valorise le vôtre, à Lyon, Roanne et alentour."
     />
     <meta property="og:image" content="/og/og-fr.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Alessio Mura — Des sites web sur mesure. Web designer et développeur près de Lyon." />
+    <meta property="og:image:alt" content="Sites web et photos pour restaurants, par Alessio Mura." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/og/og-fr.jpg" />
-    <!-- The page's content is in the HTML (scripts/prerender.mjs): a visitor who chose
-         another language before, or follows a ?lang= link, goes to that page before any of
-         it is drawn. Never the browser's language: crawlers read pages with an English
-         browser, and must find the French home here. Same rules as settleLang() in
-         src/lib/lang.ts, which still runs as a fallback. -->
-    <script>
-      ;(function () {
-        var paths = { fr: '/', en: '/en/', it: '/it/' }
-        try {
-          var target = new URLSearchParams(location.search).get('lang')
-          if (!paths[target]) {
-            try {
-              target = localStorage.getItem('lang')
-            } catch (e) {
-              target = null
-            }
-          }
-          if (paths[target] && target !== 'fr') location.replace(paths[target] + location.hash)
-        } catch (e) {}
-      })()
-    </script>
   </head>
   <body>
     <div id="root"></div>

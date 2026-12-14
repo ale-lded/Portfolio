@@ -127,10 +127,6 @@
   line-height: 1.6;
 }
 
-.problem .pitch__text {
-  color: var(--body);
-}
-
 /* ---------- The questions ---------- */
 .faq {
   align-items: start;

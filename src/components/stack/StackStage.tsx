@@ -219,7 +219,7 @@ export function StackStage() {
         const panel = introOutro[k]
         panel.style.opacity = o.toFixed(3)
         panel.style.transform = o < 1 ? `translateY(${((1 - o) * 14).toFixed(2)}px)` : ''
-        panel.style.visibility = o > 0.001 ? 'visible' : 'hidden'
+        panel.style.pointerEvents = o > 0.001 ? '' : 'none'
       })
 
       // Light comes up as the stack assembles and flares when it is complete.
@@ -506,16 +506,18 @@ export function StackStage() {
               </h2>
               <p className="stack__text">{stack.intro.text}</p>
             </div>
-            {/* Visual copy of each layer's detail: screen readers get it from the list below */}
-            {stack.skills.map((skill, i) => (
-              <div key={skill.name} className="stack__panel stack__panel--layer" aria-hidden="true">
-                <p className="stack__count mono">
-                  <span>{String(i + 1).padStart(2, '0')}</span> / {String(LAYERS).padStart(2, '0')}
-                </p>
-                <p className="stack__name">{skill.name}</p>
-                <p className="stack__text">{skill.detail}</p>
-              </div>
-            ))}
+            {/* The four steps, written here and nowhere else: the plates are their drawing */}
+            <ol className="stack__steps">
+              {stack.skills.map((skill, i) => (
+                <li key={skill.name} className="stack__panel stack__panel--layer">
+                  <p className="stack__count mono" aria-hidden="true">
+                    <span>{String(i + 1).padStart(2, '0')}</span> / {String(LAYERS).padStart(2, '0')}
+                  </p>
+                  <h3 className="stack__name">{skill.name}</h3>
+                  <p className="stack__text">{skill.detail}</p>
+                </li>
+              ))}
+            </ol>
             <div className="stack__panel stack__panel--outro">
               <p className="stack__heading">{stack.outro.heading}</p>
               <p className="stack__text">{stack.outro.text}</p>
@@ -523,19 +525,19 @@ export function StackStage() {
           </div>
         </div>
 
-        <div className="stack__scene" ref={sceneRef}>
+        <div className="stack__scene" ref={sceneRef} aria-hidden="true">
           <div className="stack__group" ref={groupRef}>
-            <div className="stack__shadow" aria-hidden="true" />
-            <ol className="stack__layers">
+            <div className="stack__shadow" />
+            <div className="stack__layers">
               {stack.skills.map((skill, i) => (
-                <li key={skill.name} className="plate">
+                <div key={skill.name} className="plate">
                   <div className="plate__face">
                     <div className="plate__head">
                       <span className="plate__n mono">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="plate__name">{skill.name}</span>
+                      {/* Drawn by Stack.css, so the name is not in the page twice */}
+                      <span className="plate__name" data-name={skill.name} />
                       {skill.note && <span className="plate__note mono">{skill.note}</span>}
                     </div>
-                    <p className="plate__detail">{skill.detail}</p>
                     <div className="plate__body">
                       <LayerArt index={i} />
                     </div>
@@ -547,9 +549,9 @@ export function StackStage() {
                     ['tl', 'tr', 'bl', 'br'].map((corner) => (
                       <span key={corner} className={`plate__pillar plate__pillar--${corner}`} />
                     ))}
-                </li>
+                </div>
               ))}
-            </ol>
+            </div>
           </div>
         </div>
 

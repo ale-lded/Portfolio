@@ -55,7 +55,7 @@ export function Contact({ words }: { words?: ContactWords }) {
               </a>
             ))}
         </div>
-        <p className="contact__reply">{contact.reply}</p>
+        <p className="contact__reply">{words ? contact.reply : accueil.contact.reassurance}</p>
       </section>
       <footer className="footer mono">
         <span>

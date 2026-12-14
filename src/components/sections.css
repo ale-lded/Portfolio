@@ -238,7 +238,7 @@
 
 .terms {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 32px 56px;
   margin-top: 48px;
 }

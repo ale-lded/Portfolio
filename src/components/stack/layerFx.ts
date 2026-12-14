@@ -130,6 +130,8 @@ export class LayerPanel {
       el.style.opacity = restA.toFixed(3)
       el.style.transform = rise
     }
-    this.el.style.visibility = Math.max(nameA, restA) > 0.001 ? 'visible' : 'hidden'
+    // Only see-through, never visibility: hidden: screen readers can read every step at any time.
+    // The panels share one spot, so the unseen ones must not catch the mouse
+    this.el.style.pointerEvents = Math.max(nameA, restA) > 0.001 ? '' : 'none'
   }
 }

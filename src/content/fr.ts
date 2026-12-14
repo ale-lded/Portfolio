@@ -416,28 +416,28 @@ export const fr: Content = {
     skip: 'Passer l’animation',
     intro: {
       heading: 'Simple, de notre premier échange à la mise en ligne.',
-      text: 'Quatre étapes. Vous savez toujours où en est le projet.',
+      text: 'Vous vous occupez de votre restaurant, je m’occupe de sa présence en ligne. Quatre étapes, et vous savez toujours où en est le projet.',
     },
     skills: [
       {
-        name: 'Échange',
+        name: 'Écoute',
         note: 'Comprendre vos besoins',
         detail: 'On parle de votre restaurant, de votre carte et de vos clients. Je vous dis franchement ce qui est utile, puis vous recevez un devis clair.',
       },
       {
-        name: 'Création',
-        note: 'Préparation et création',
-        detail: 'On réunit votre menu, vos textes et vos photos, on décide de l’ordre des informations, et je crée votre site.',
+        name: 'Conception',
+        note: 'Structure et contenus',
+        detail: 'On réunit votre menu, vos textes et vos photos, et on décide de l’ordre des informations.',
       },
       {
-        name: 'Ajustements',
-        note: 'Présentation et ajustements',
-        detail: 'Vous voyez le site avant vos clients et vous me dites ce qu’il faut changer. Je l’ajuste avec vous.',
+        name: 'Design',
+        note: 'Création et modifications',
+        detail: 'Je crée votre site. Vous le voyez avant vos clients et vous me dites ce qu’il faut changer : 5 séries de modifications sont incluses.',
       },
       {
         name: 'Mise en ligne',
-        note: 'Publication et livraison',
-        detail: 'Je publie le site, je vérifie qu’il fonctionne bien sur téléphone et sur ordinateur, et je vous le livre.',
+        note: 'Publication et Google',
+        detail: 'Je publie le site, je vérifie qu’il fonctionne bien sur téléphone et sur ordinateur, puis je soumets votre site à Google pour son indexation.',
       },
     ],
     outro: {

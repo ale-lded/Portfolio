@@ -9,14 +9,13 @@
 export const accueil = {
   problem: {
     label: 'Votre présence en ligne',
-    heading: 'Votre restaurant est excellent. Est-ce que votre présence en ligne le montre ?',
-    text: 'Votre cuisine mérite d’être mise en valeur, jusque sur internet. Pourtant, un site vieillissant, un menu difficile à consulter ou des photos peu valorisantes peuvent donner une première impression qui ne reflète pas la qualité de votre établissement.',
+    heading: 'Votre restaurant mérite une présence en ligne à la hauteur de votre cuisine.',
     cases: [
-      'Un site vieillissant ou difficile à utiliser.',
-      'Un menu peu lisible sur smartphone.',
-      'Des photos qui ne mettent pas suffisamment en valeur vos plats.',
+      'Votre site web ne reflète plus la qualité de votre établissement.',
+      'Votre menu est difficile à consulter sur smartphone.',
+      'Vos photos ne mettent pas suffisamment en valeur vos plats.',
     ],
-    conclusion: 'Je vous aide à présenter votre restaurant de manière professionnelle, avec un site adapté à vos besoins et des images qui donnent envie de découvrir votre cuisine.',
+    conclusion: 'Je vous aide à présenter votre restaurant de manière professionnelle, avec un site clair et accessible, et des photos qui valorisent votre cuisine.',
   },
 
   services: {
@@ -33,11 +32,10 @@ export const accueil = {
 
   experience: {
     label: 'Mon expérience',
-    heading: 'Je connais votre métier. Je comprends vos contraintes.',
+    heading: 'Je connais votre métier. Pas seulement le web.',
     text: [
-      'Avant de créer des sites web pour les restaurants, j’ai moi-même travaillé dans ce secteur et **géré un restaurant pendant 6 ans.**',
-      'Je connais le rythme du service, les contraintes quotidiennes, l’importance d’un menu clair et la difficulté de trouver du temps pour s’occuper de sa communication.',
-      'C’est cette expérience qui me permet aujourd’hui de comprendre vos besoins et de vous proposer une solution adaptée à votre établissement.',
+      '**Pendant 6 ans, j’ai moi-même géré un restaurant.** Je connais les contraintes du service, les changements de carte, le manque de temps et l’importance de chaque détail dans l’expérience client.',
+      'Aujourd’hui, cette expérience me permet de comprendre vos besoins et de créer des sites web adaptés à la réalité de votre métier.',
     ],
     photo: { src: '/formation/oven', width: 760, height: 570, alt: 'Alessio, une longue pelle en main devant le four à bois allumé.' },
   },
@@ -54,8 +52,10 @@ export const accueil = {
         question: 'Dois-je fournir les textes et les photos ?',
         answer: 'Les textes et le logo, oui. Pour les photos, cela dépend de la formule : avec le Site Essentiel, vous me les envoyez ; avec le Site Signature, je viens les faire dans votre restaurant.',
       },
+      // À CONFIRMER avant de l'écrire ici : qui garde les accès (domaine, hébergement, code) et
+      // comment le site est remis si le client change de développeur
       {
-        question: 'Est-ce que je serai propriétaire de mon site ?',
+        question: 'Est-ce que le site m’appartient ?',
         answer: 'Oui. Une fois le solde réglé, le site et ses contenus sont à vous. Le nom de domaine et l’hébergement sont à votre nom.',
       },
       {
@@ -64,7 +64,7 @@ export const accueil = {
       },
       {
         question: 'Y a-t-il des frais après la mise en ligne ?',
-        answer: 'Je ne vous impose aucun abonnement. Restent à votre charge le nom de domaine, l’hébergement et, si vous en utilisez, les abonnements à vos outils, comme la réservation. Leur coût est indiqué dans le devis.',
+        answer: 'Oui, le nom de domaine et l’hébergement, qui sont à votre nom et à votre charge, ainsi que les abonnements à vos outils si vous en utilisez, comme la réservation. Leur coût est indiqué dans le devis. De mon côté, je ne vous impose aucun abonnement.',
       },
       {
         question: 'Travaillez-vous uniquement avec des restaurants à Lyon ?',
@@ -75,6 +75,7 @@ export const accueil = {
 
   contact: {
     cta: 'Discutons de votre projet',
-    text: 'Vous avez un projet de création ou de refonte de site web ? Parlons de votre établissement et voyons ensemble comment le mettre en valeur.',
+    text: 'Vous avez un projet de création ou de refonte de site web ? Expliquez-moi votre projet en quelques mots. Je vous répondrai personnellement pour en discuter, sans engagement.',
+    reassurance: 'Un premier échange ne vous engage à rien.',
   },
 }

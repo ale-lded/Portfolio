@@ -21,13 +21,12 @@ function Photo({ photo }: { photo: { src: string; width: number; height: number;
 
 /** What a restaurant owner may recognise: the first sheet, sliding up over the pinned hero */
 export function Problem() {
-  const { label, heading, text, cases, conclusion } = accueil.problem
+  const { label, heading, cases, conclusion } = accueil.problem
   return (
     <section className="section sheet pitch problem">
       <div>
         <p className="section__label mono">{label}</p>
         <h2 className="pitch__heading">{heading}</h2>
-        <p className="pitch__text">{text}</p>
       </div>
       <div className="problem__side">
         <ul className="problem__cases">

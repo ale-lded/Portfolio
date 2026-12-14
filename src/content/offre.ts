@@ -30,7 +30,7 @@ export const offre = {
         'La mise en ligne',
         '5 cycles de révision',
         'Livré en 2 à 3 semaines, dès que j’ai tous vos contenus',
-        '3 mois de petites modifications offertes après la mise en ligne',
+        '5 petites modifications offertes dans les 3 mois après la mise en ligne',
       ],
       note: 'Vous fournissez les textes, le logo et les photos. La fiche Google est en option.',
       cta: 'Parler du Site Essentiel',
@@ -57,7 +57,7 @@ export const offre = {
     },
   ],
   terms: [
-    { title: 'Sans abonnement', text: 'Aucun forfait mensuel imposé. Les petites modifications, jusqu’à 30 minutes, sont offertes pendant 3 mois, puis coûtent 30 €. Pour une demande plus importante, je vous fais un devis.' },
+    { title: 'Sans abonnement', text: 'Aucun forfait mensuel imposé. Cinq petites modifications, jusqu’à 30 minutes chacune, sont offertes pendant 3 mois. Ensuite, chacune coûte 30 €. Pour une demande plus importante, je vous fais un devis.' },
     { title: 'En complément, sur devis', text: 'Site de plus de deux pages, menu numérique, outil de réservation externe, séance photo ou vidéo supplémentaire, fonctionnalité particulière.' },
     { title: 'À prévoir à part', text: 'Le nom de domaine, l’hébergement et les abonnements à vos outils. Leur coût est indiqué dans le devis.' },
   ],

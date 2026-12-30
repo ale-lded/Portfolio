@@ -21,7 +21,6 @@ export const fr: Content = {
     logoAlt: 'Alessio Mura – web designer et photographe',
     links: [
       { label: 'Formules', href: '#services' },
-      { label: 'Méthode', href: '#methode' },
       { label: 'FAQ', href: '#faq' },
       { label: 'Contact', href: '#contact' },
     ],
@@ -407,55 +406,6 @@ export const fr: Content = {
         'Merci !',
       ].join('\n'),
       message: 'Bonjour Alessio, je voudrais parler d’une formation pizza.',
-    },
-  },
-
-
-  stack: {
-    label: 'Méthode',
-    skip: 'Passer l’animation',
-    intro: {
-      heading: 'Simple, de notre premier échange à la mise en ligne.',
-      text: 'Vous vous occupez de votre restaurant, je m’occupe de sa présence en ligne. Quatre étapes, et vous savez toujours où en est le projet.',
-    },
-    skills: [
-      {
-        name: 'Écoute',
-        note: 'Comprendre vos besoins',
-        detail: 'On parle de votre restaurant, de votre carte et de vos clients. Je vous dis franchement ce qui est utile, puis vous recevez un devis clair.',
-      },
-      {
-        name: 'Conception',
-        note: 'Structure et contenus',
-        detail: 'On réunit votre menu, vos textes et vos photos, et on décide de l’ordre des informations.',
-      },
-      {
-        name: 'Design',
-        note: 'Création et modifications',
-        detail: 'Je crée votre site. Vous le voyez avant vos clients et vous me dites ce qu’il faut changer : 5 séries de modifications sont incluses.',
-      },
-      {
-        name: 'Mise en ligne',
-        note: 'Publication et Google',
-        detail: 'Je publie le site, je vérifie qu’il fonctionne bien sur téléphone et sur ordinateur, puis je soumets votre site à Google pour son indexation.',
-      },
-    ],
-    outro: {
-      heading: 'Votre site est en ligne.',
-      text: 'Ensuite, vous me sollicitez seulement quand vous en avez besoin.',
-    },
-    phases: ['1/4 · Les étapes', '2/4 · Une par une', '3/4 · Tout ensemble', '4/4 · La méthode'],
-    art: {
-      brief: {
-        title: 'Premier appel',
-        questions: ['Qui sont vos clients ?', 'Que cherchent-ils en ligne ?', 'Avez-vous des photos ?'],
-        answer: 'Menu clair, horaires, photos',
-      },
-      flow: ['Accueil', 'Menu', 'Contact'],
-      toggle: 'on',
-      email: 'nom@studio.fr',
-      live: 'En ligne',
-      site: { title: 'Votre resto', tags: ['Menu', 'Photos', 'Horaires'] },
     },
   },
 

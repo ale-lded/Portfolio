@@ -409,55 +409,6 @@ export const it: Content = {
     },
   },
 
-
-  stack: {
-    label: '04 — Come lavoro',
-    skip: 'Salta l’animazione',
-    intro: {
-      heading: 'Quattro passi, nessuna sorpresa.',
-      text: 'Dalla prima chiamata al giorno del lancio, sai sempre a che punto siamo e cosa viene dopo.',
-    },
-    skills: [
-      {
-        name: 'Ascolto',
-        note: 'Chiamata, bisogni, obiettivi',
-        detail: 'Parliamo della tua attività, dei tuoi clienti e di cosa deve fare il tuo sito. Niente gergo, nessun impegno.',
-      },
-      {
-        name: 'Progetto',
-        note: 'Opzioni, struttura, concept',
-        detail: 'Valutiamo insieme le opzioni e decidiamo struttura e idee chiave prima di disegnare un solo pixel.',
-      },
-      {
-        name: 'Design',
-        note: 'Bozze, modifiche incluse',
-        detail: 'Vedi il tuo sito prima che sia costruito, e lo rifiniamo finché non lo senti tuo.',
-      },
-      {
-        name: 'Sviluppo e lancio',
-        note: 'Sviluppo, lancio, assistenza',
-        detail: 'Lo costruisco veloce, accessibile e facile da trovare su Google, lo metto online e posso tenerlo aggiornato dopo.',
-      },
-    ],
-    outro: {
-      heading: 'Dalla prima chiamata al lancio.',
-      text: 'Una sola persona con cui parlare, dall’inizio alla fine.',
-    },
-    phases: ['1/4 · I passi', '2/4 · Uno per uno', '3/4 · Tutto insieme', '4/4 · Il metodo'],
-    art: {
-      brief: {
-        title: 'Prima chiamata',
-        questions: ['Chi sono i tuoi clienti?', 'Cosa deve fare il sito?', 'Cosa ti piace, cosa no?'],
-        answer: 'Più prenotazioni, meno telefono',
-      },
-      flow: ['Home', 'Servizi', 'Contatti'],
-      toggle: 'on',
-      email: 'nome@studio.it',
-      live: 'Online',
-      site: { title: 'Il tuo locale', tags: ['Menù', 'Foto', 'Orari'] },
-    },
-  },
-
   contact: {
     label: '05 — Contatti',
     heading: 'Parliamo del tuo sito.',

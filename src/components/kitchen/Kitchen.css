@@ -1,10 +1,10 @@
 /* ---------- The restaurant hero (Kitchen.tsx) ----------
-   380vh of stage: one pinned screen, 180vh of sequence, then one more screen where the view
+   320vh of stage: one pinned screen, 120vh of sequence, then one more screen where the view
    stays pinned while the next section (.problem, Pitch.css) slides up over it (the negative margin lets
    it start one screen early, on top of the pinned view, as on the old stage) */
 .kitchen {
   position: relative;
-  height: 380vh;
+  height: 320vh;
   margin-bottom: -100vh;
 }
 
@@ -29,7 +29,7 @@
   opacity: calc(var(--cover) * 0.6);
 }
 
-/* ---------- The scene: the fire, then the kitchen around it ----------
+/* ---------- The scene: the kitchen photo ----------
    Wide screens: the right part of the screen, its edges melting into the black page */
 .kitchen__scene {
   position: absolute;
@@ -71,37 +71,10 @@
   object-position: left top;
 }
 
-/* Over the kitchen, added as light: the loop's black lets the photo through, so its flames
-   land on the oven's own as the view widens, and simply fade there */
-.kitchen__fire {
-  z-index: 1;
-  mix-blend-mode: screen;
-  position: absolute;
-  left: 25%;
-  top: 20%;
-  width: 60%;
-  will-change: transform, opacity;
-}
-
-/* The flames' loop: its own dark edges melt into the page's */
-.kitchen__fire video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* The kitchen waits, closed, for the script to open it from the oven */
-  .kitchen__view {
-    clip-path: circle(0px at 55% 40%);
-  }
-
-  /* The fire lights up as the page opens, then never quite holds still */
-  .kitchen__fire video {
-    animation: kitchen-ignite 1.8s ease-out backwards;
+  /* The photo settles in once, as the page opens: out of the dark, from a touch closer */
+  .kitchen__chef {
+    animation: kitchen-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
 
   .kitchen__copy > * {
@@ -125,10 +98,10 @@
   }
 }
 
-@keyframes kitchen-ignite {
+@keyframes kitchen-settle {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(1.06);
   }
 }
 
@@ -143,7 +116,7 @@
 .kitchen__copy {
   position: absolute;
   z-index: 2;
-  /* A little in from the column's edge: further still at first (Kitchen.tsx) */
+  /* A little in from the column's edge */
   left: calc(var(--pad) + 1.5vw);
   bottom: 13vh;
   width: min(40vw, 680px);
@@ -396,12 +369,8 @@
   position: relative;
 }
 
-.kitchen--static .kitchen__fire,
 .kitchen--static .kitchen__hint,
 .kitchen--static .kitchen__served {
   display: none;
 }
 
-.kitchen--static .kitchen__view {
-  clip-path: none;
-}

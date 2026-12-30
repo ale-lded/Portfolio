@@ -4,7 +4,6 @@ import { Kitchen } from './components/kitchen/Kitchen'
 import { Nav } from './components/Nav'
 import { Offers } from './components/Offers'
 import { Experience, Faq, Problem, Services } from './components/Pitch'
-import { StackStage } from './components/stack/StackStage'
 import { TerminalHost } from './components/terminal/TerminalHost'
 
 export default function App() {
@@ -18,7 +17,6 @@ export default function App() {
         <Services />
         <Experience />
         <Offers />
-        <StackStage />
         <Faq />
         <Contact />
       </main>

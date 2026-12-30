@@ -8,13 +8,10 @@ type Group = { origin: (site: string) => string; pages: Record<string, Page> }
 
 /** The home, in French only */
 const pages = { fr: { html: 'index.html', url: '/' } }
-/** The pizza training, its own page in the same three languages (TRAINING_PATHS in
- *  src/lib/lang.ts). Built at formation-pizza/ …, online on its own subdomain at /, /en/,
- *  /it/ (functions/_middleware.js) */
+/** The pizza training, in French only since 2026-12-30. Built at formation-pizza/, online on
+ *  its own subdomain at / (functions/_middleware.js) */
 const trainingPages = {
   fr: { html: 'formation-pizza/index.html', url: '/' },
-  en: { html: 'en/pizza-training/index.html', url: '/en/' },
-  it: { html: 'it/formazione-pizza/index.html', url: '/it/' },
 }
 /** Each page and its translations: they announce one another to search engines */
 const groups: Group[] = [

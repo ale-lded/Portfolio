@@ -201,14 +201,13 @@ export const training = {
       { value: '70 %', label: 'of the time with your hands in the dough' },
     ],
   },
-  marquee: ['The dough', 'The fire', 'The moves', 'The service', 'The menu', 'The costs'],
   approach: {
     label: 'My approach',
     /** Lit word by word as it scrolls past */
     statement: 'The training is hands-on above all: your hands are in the dough most of the time. The theory is short and essential: just what you need to avoid mistakes, adjust rising times to the season, and understand your dough and your bake in every situation.',
     detail: '**Everything is adapted to your place.** Together we look for the best possible result with your own equipment.',
     adapted: ['Flour', 'Hydration', 'Rising times', 'Mozzarella for your oven', 'By hand or rolling pin', 'With or without a crust rim'],
-    photo: { src: '/formation/garnish', alt: 'Alessio topping a pizza with ham, the wood-fired oven alight behind him.' },
+    photo: { src: '/formation/sala', alt: 'A pizza served in the dining room, between the wine glasses and the bottle.' },
     /** Beside the text: Alessio at the counter, cropped below the beam */
     station: { src: '/formation/station', alt: 'At the station before service: pizzas lined up on the counter, the peel on the wall.' },
   },
@@ -376,7 +375,6 @@ export const training = {
     items: [
       { src: '/formation/mortadella', caption: 'Mortadella, burrata, pistachio', alt: 'A pizza with mortadella, burrata and crushed pistachio, seen from above.' },
       { src: '/formation/polpo', caption: 'Octopus and parsley', alt: 'A white pizza with octopus and parsley, seen from above, the rim well risen.' },
-      { src: '/formation/peel', caption: 'At the peel', alt: 'At the oven during a service, the pizza on the peel.' },
       { src: '/formation/funghi', caption: 'Oyster mushrooms, sausage, rocket', alt: 'A pizza with oyster mushrooms, crumbled sausage and rocket on a wooden table.' },
       { src: '/formation/fuoco', caption: 'Fire, first of all', alt: 'Wood burning at the back of the oven, the flames close up.' },
       { src: '/formation/cornicione', caption: 'The rim', alt: 'Close-up of a puffed, blistered pizza rim, with mortadella and pistachio.' },

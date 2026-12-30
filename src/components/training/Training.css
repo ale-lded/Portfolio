@@ -286,50 +286,6 @@ html[data-page='training'] {
   color: var(--muted);
 }
 
-/* ---------- The band of words ---------- */
-
-.tr-marquee {
-  overflow: hidden;
-  padding: 30px 0;
-  border-block: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.tr-marquee__track {
-  display: flex;
-  width: max-content;
-  animation: tr-marquee 38s linear infinite;
-}
-
-.tr-marquee__run {
-  display: flex;
-}
-
-.tr-marquee__word {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: calc(clamp(34px, 4vw, 64px) * var(--s));
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: var(--cream);
-}
-
-.tr-marquee__dot {
-  margin: 0 0.6em;
-  font-size: 0.42em;
-  font-style: normal;
-  color: var(--ember);
-}
-
-@keyframes tr-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Approach ---------- */
 
 .tr-approach__statement {
@@ -373,7 +329,7 @@ html[data-page='training'] {
 }
 
 .tr-approach__photo--tall img {
-  object-position: 40% 18%;
+  object-position: 50% 62%;
 }
 
 .tr-approach__side {
@@ -1392,10 +1348,6 @@ html[data-page='training'] .contact__heading {
     font-size: 13px;
   }
 
-  .tr-marquee {
-    padding: 20px 0;
-  }
-
   .tr-approach__grid,
   .tr-who,
   .tr-faq,
@@ -1557,7 +1509,6 @@ html[data-page='training'] .contact__heading {
   .tr-hero__glow,
   .tr-hero__copy,
   .tr-hero__facts,
-  .tr-marquee__track,
   .tr-panel,
   .tr-block {
     animation: none;

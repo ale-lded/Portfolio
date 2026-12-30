@@ -172,13 +172,12 @@ export const it: Content = {
         { value: '70 %', label: 'del tempo con le mani in pasta' },
       ],
     },
-    marquee: ['L’impasto', 'Il fuoco', 'Il gesto', 'Il servizio', 'Il menù', 'I costi'],
     approach: {
       label: 'Il mio approccio',
       statement: 'La formazione è prima di tutto pratica: hai le mani in pasta per la maggior parte del tempo. La teoria è breve ed essenziale: quanto basta per prevenire gli errori, adattare i tempi di lievitazione alla stagione, e capire il tuo impasto e la tua cottura in ogni situazione.',
       detail: '**Tutto è adattato al tuo locale.** Cerco con te il miglior risultato possibile con la tua attrezzatura.',
       adapted: ['Farina', 'Idratazione', 'Tempi di lievitazione', 'Mozzarella secondo il forno', 'A mano o col mattarello', 'Con o senza cornicione'],
-      photo: { src: '/formation/garnish', alt: 'Alessio farcisce una pizza con il prosciutto, il forno a legna acceso dietro di lui.' },
+      photo: { src: '/formation/sala', alt: 'Una pizza servita in sala, tra i bicchieri di vino e la bottiglia.' },
       /** Beside the text: Alessio at the counter, cropped below the beam */
       station: { src: '/formation/station', alt: 'Alla postazione prima del servizio: le pizze in fila sul banco, la pala appesa al muro.' },
     },
@@ -345,7 +344,6 @@ export const it: Content = {
       items: [
         { src: '/formation/mortadella', caption: 'Mortadella, burrata, pistacchio', alt: 'Una pizza con mortadella, burrata e granella di pistacchio, vista dall’alto.' },
         { src: '/formation/polpo', caption: 'Polpo e prezzemolo', alt: 'Una pizza bianca con polpo e prezzemolo, vista dall’alto, il cornicione ben gonfio.' },
-        { src: '/formation/peel', caption: 'Alla pala', alt: 'Al forno durante un servizio, la pizza sulla pala.' },
         { src: '/formation/funghi', caption: 'Pleurotus, salsiccia, rucola', alt: 'Una pizza con funghi pleurotus, salsiccia sbriciolata e rucola su un tavolo di legno.' },
         { src: '/formation/fuoco', caption: 'Prima di tutto, il fuoco', alt: 'La legna che brucia in fondo al forno, le fiamme in primo piano.' },
         { src: '/formation/cornicione', caption: 'Il cornicione', alt: 'Primo piano di un cornicione gonfio e alveolato, con mortadella e pistacchio.' },

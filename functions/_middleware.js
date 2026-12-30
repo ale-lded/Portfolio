@@ -2,9 +2,10 @@
  * The pizza training on its own subdomain (Cloudflare Pages Function, run before the static
  * files, only on the addresses public/_routes.json lists).
  *
- * formation.alessiomura.fr/, /en/, /it/ show the training pages the build writes at
- * /formation-pizza/, /en/pizza-training/, /it/formazione-pizza/; those old addresses, on
- * either host, move there for good (301), so links and search results follow. Everything
+ * formation.alessiomura.fr/ shows the training page the build writes at /formation-pizza/;
+ * that old address, on either host, moves there for good (301), so links and search results
+ * follow. The training is French only since 2026-12-30: its English and Italian addresses
+ * (/en/, /it/ on the subdomain, the old long ones anywhere) lead to the French page. Everything
  * else (the scripts, the photos) is the same deployment's files. The branch previews
  * (*.pages.dev) and local dev keep the old paths.
  */
@@ -12,8 +13,9 @@ const TRAINING_HOST = 'formation.alessiomura.fr'
 const MAIN_HOSTS = ['alessiomura.fr', 'www.alessiomura.fr']
 
 /** Short address on the subdomain → where the build wrote the page */
-const SHORT = { '/': '/formation-pizza/', '/en/': '/en/pizza-training/', '/it/': '/it/formazione-pizza/' }
-const LONG = Object.fromEntries(Object.entries(SHORT).map(([short, long]) => [long, short]))
+const SHORT = { '/': '/formation-pizza/' }
+/** Old addresses of the training → its short one */
+const LONG = { '/formation-pizza/': '/', '/en/pizza-training/': '/', '/it/formazione-pizza/': '/' }
 
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url)
@@ -29,6 +31,7 @@ export async function onRequest({ request, next, env }) {
       return new Response(page.body, page)
     }
     if (LONG[path]) return moveTo(LONG[path])
+    if (path === '/en/' || path === '/it/') return moveTo('/')
     return next()
   }
 

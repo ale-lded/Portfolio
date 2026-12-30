@@ -1,7 +1,7 @@
 /**
  * Runs after `vite build` (see the build script in package.json): writes the page's real
  * content into dist/index.html (French), dist/en/index.html, dist/it/index.html and the
- * training page in the same three languages (dist/formation-pizza/ …), so search
+ * training page (dist/formation-pizza/), so search
  * engines and AI assistants that don't run JavaScript read the whole site, not an empty
  * <div id="root">. Visitors see no difference: the app draws itself again over it.
  * With SITE_URL set it also adds the page's structured data (src/lib/structuredData.ts).
@@ -21,8 +21,6 @@ const out = resolve(root, 'dist-ssr')
 const pages = [
   { lang: 'fr', page: 'home', html: 'dist/index.html' },
   { lang: 'fr', page: 'training', html: 'dist/formation-pizza/index.html' },
-  { lang: 'en', page: 'training', html: 'dist/en/pizza-training/index.html' },
-  { lang: 'it', page: 'training', html: 'dist/it/formazione-pizza/index.html' },
 ]
 const EMPTY = '<div id="root"></div>'
 const site = process.env.SITE_URL?.replace(/\/$/, '')

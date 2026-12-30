@@ -35,7 +35,6 @@ export function TrainingPage() {
       <Nav links={training.nav.links} label={training.nav.label} />
       <main className="tr">
         <Hero />
-        <Marquee />
         <Approach />
         <Who />
         <Formulas onProgramme={showProgramme} />
@@ -151,27 +150,6 @@ function Hero() {
         ))}
       </dl>
     </header>
-  )
-}
-
-/** The six words of the trade, sliding past in a band, twice so the loop never shows a gap */
-function Marquee() {
-  const words = training.marquee
-  return (
-    <div className="tr-marquee" aria-hidden="true">
-      <div className="tr-marquee__track">
-        {[0, 1].map((copy) => (
-          <span key={copy} className="tr-marquee__run">
-            {words.map((word) => (
-              <span key={word} className="tr-marquee__word">
-                {word}
-                <span className="tr-marquee__dot">✦</span>
-              </span>
-            ))}
-          </span>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -424,7 +402,6 @@ function Programme({ tab, setTab }: { tab: string; setTab: (id: string) => void 
 const GALLERY_LAYOUT: Record<string, { shape: 'tall' | 'wide' | 'square' | 'low'; focus?: string }> = {
   '/formation/mortadella': { shape: 'wide', focus: '38% 52%' },
   '/formation/polpo': { shape: 'square' },
-  '/formation/peel': { shape: 'low', focus: '40% 40%' },
   '/formation/funghi': { shape: 'tall', focus: '40% 50%' },
   '/formation/fuoco': { shape: 'wide' },
   '/formation/cornicione': { shape: 'square', focus: '30% 50%' },

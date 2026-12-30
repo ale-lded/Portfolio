@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { nav } from '../content'
-import { page, siteHref } from '../lib/lang'
-import { LangDial } from './LangDial'
+import { siteHref } from '../lib/lang'
 import './Nav.css'
 
 /** The home page, in French only: where the logo leads */
@@ -97,8 +96,6 @@ export function Nav({ links = nav.links, label = nav.label }: { links?: readonly
             </li>
           ))}
         </ul>
-        {/* The home is French only; the training keeps its three languages */}
-        {page === 'training' && <LangDial />}
       </div>
     </nav>
   )

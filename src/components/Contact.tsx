@@ -1,6 +1,6 @@
 import { contact, person, terminal } from '../content'
 import { accueil } from '../content/accueil'
-import { siteHref } from '../lib/lang'
+import { siteHref, trainingHref } from '../lib/lang'
 import { whatsappFor } from '../lib/whatsapp'
 import { scrollToTop } from '../lib/scroll'
 import { openTerminal } from '../lib/terminal'
@@ -63,11 +63,8 @@ export function Contact({ words }: { words?: ContactWords }) {
           <Bug className="bug--footer" label={terminal.trigger} onClick={openTerminal} />
         </span>
         <span className="footer__links">
-          {contact.footerLinks.map((link) => (
-            <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
-              {link.label} ↗
-            </a>
-          ))}
+          {/* The home only: the training's own pages are the training */}
+          {!words && <a href={trainingHref('fr')}>{accueil.contact.training} ↗</a>}
           <a href={siteHref('/mentions-legales/')}>{contact.legal}</a>
           <a
             href="#top"

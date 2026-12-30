@@ -9,7 +9,7 @@
 export const accueil = {
   problem: {
     label: 'Votre présence en ligne',
-    heading: 'Votre restaurant mérite une présence en ligne à la hauteur de votre cuisine.',
+    heading: 'Vos clients vous cherchent d’abord sur leur téléphone.',
     cases: [
       'Votre site web ne reflète plus la qualité de votre établissement.',
       'Votre menu est difficile à consulter sur smartphone.',
@@ -37,6 +37,8 @@ export const accueil = {
       '**Pendant 6 ans, j’ai moi-même géré un restaurant.** Je connais les contraintes du service, les changements de carte, le manque de temps et l’importance de chaque détail dans l’expérience client.',
       'Aujourd’hui, cette expérience me permet de comprendre vos besoins et de créer des sites web adaptés à la réalité de votre métier.',
     ],
+    /** Une ligne discrète sous le texte, vers le site des formations (formation.alessiomura.fr) */
+    training: { text: 'Je forme aussi des pizzaïolos.', link: 'Découvrir la formation' },
     photo: { src: '/formation/oven', width: 760, height: 570, alt: 'Alessio, une longue pelle en main devant le four à bois allumé.' },
   },
 
@@ -77,5 +79,7 @@ export const accueil = {
     cta: 'Discutons de votre projet',
     text: 'Vous avez un projet de création ou de refonte de site web ? Expliquez-moi votre projet en quelques mots. Je vous répondrai personnellement pour en discuter, sans engagement.',
     reassurance: 'Un premier échange ne vous engage à rien.',
+    /** Dans le pied de page de l'accueil seulement */
+    training: 'Formation pizza',
   },
 }

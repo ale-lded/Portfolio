@@ -1,4 +1,5 @@
 import { accueil } from '../content/accueil'
+import { trainingHref } from '../lib/lang'
 import { Emphasis } from './Emphasis'
 import './sections.css'
 import './Pitch.css'
@@ -75,7 +76,7 @@ export function Services() {
 
 /** Six years running a restaurant: why that matters to the client */
 export function Experience() {
-  const { label, heading, text, photo } = accueil.experience
+  const { label, heading, text, training, photo } = accueil.experience
   return (
     <section className="section pitch pitch--flip">
       <div>
@@ -86,6 +87,10 @@ export function Experience() {
             <Emphasis text={paragraph} />
           </p>
         ))}
+        <p className="pitch__aside">
+          {training.text}{' '}
+          <a href={trainingHref('fr')}>{training.link} →</a>
+        </p>
       </div>
       <Photo photo={photo} />
     </section>

@@ -27,6 +27,24 @@
   margin-top: 16px;
 }
 
+.pitch__aside {
+  margin-top: 32px;
+  font-size: calc(15px * var(--s));
+  color: var(--muted);
+}
+
+.pitch__aside a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.pitch__aside a:hover {
+  text-decoration-color: var(--amber);
+}
+
 .pitch__text strong {
   font-weight: 600;
   color: var(--text);

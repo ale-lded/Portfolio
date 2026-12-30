@@ -476,8 +476,6 @@ export const contact = {
     // TODO: add your Instagram profile when it is ready
     { label: 'Instagram', href: '' },
   ],
-  /** Smaller links in the footer, for the curious */
-  footerLinks: [{ label: 'GitHub', href: 'https://github.com/ale-lded' }],
   backToTop: 'Back to top',
   /** The legal notice is in French only: it is the version French law asks for */
   legal: 'Legal notice (FR)',

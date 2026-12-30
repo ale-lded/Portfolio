@@ -435,7 +435,6 @@ export const fr: Content = {
       message: 'Bonjour Alessio, j’aimerais vous parler de mon restaurant.',
     },
     links: [{ label: 'Instagram', href: '' }],
-    footerLinks: [{ label: 'GitHub', href: 'https://github.com/ale-lded' }],
     backToTop: 'Haut de page',
     legal: 'Mentions légales',
   },

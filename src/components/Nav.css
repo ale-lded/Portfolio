@@ -21,9 +21,16 @@
   backdrop-filter: blur(10px);
   /* The bar's own colour: solid at the top, fading out through the mask */
   background-color: var(--nav-bg, #0a0a0b);
-  transition: background-color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    opacity 0.35s ease;
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
   mask-image: linear-gradient(#000 60%, transparent);
+}
+
+/* Top of the home: no band and no blur, the hero photo shows right up to the edge */
+.nav--clear::before {
+  opacity: 0;
 }
 
 /* Over the paper "Chi sono" print the bar's band turns to paper, fading out like the dark

@@ -67,6 +67,22 @@ export function Nav({ links = nav.links, label = nav.label }: { links?: readonly
     }
   }, [])
 
+  // At the very top of the home the bar has no band: the hero photo runs up to the screen's edge,
+  // with no dark strip and no sliver of photo under the bar's fade. The band comes back on scroll
+  useEffect(() => {
+    const bar = ref.current
+    if (!bar || !document.querySelector('.kitchen')) return
+    const update = () => bar.classList.toggle('nav--clear', window.scrollY < window.innerHeight * 0.05)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      bar.classList.remove('nav--clear')
+    }
+  }, [])
+
   return (
     <nav ref={ref} className="nav" aria-label={label}>
       <a className="nav__brand" href={home}>
